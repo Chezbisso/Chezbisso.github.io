@@ -98,7 +98,7 @@ footer.darker-bg img{max-width:none}
 @media (min-width:760px){.hs-slide{flex-direction:row;text-align:left;gap:3rem;justify-content:center}.hs-photo{width:14rem}.hm-row{grid-template-columns:9rem 16rem 1fr;align-items:center}}
 @media (prefers-reduced-motion:reduce){.hs-slide{transition:none}}
 /* Barre Info (défilement) */
-.tk{position:relative;width:100%;display:flex;align-items:stretch;background:#14110d;color:#f3e7b8;border-bottom:2px solid #d4af37;font-size:.9rem;overflow:hidden}
+.tk{position:relative;z-index:0;width:100%;display:flex;align-items:stretch;background:#14110d;color:#f3e7b8;border-bottom:2px solid #d4af37;font-size:.9rem;overflow:hidden}
 .tk-label{flex:none;display:flex;align-items:center;padding:.5rem 1rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#1a1611;background:linear-gradient(135deg,#f7ef8a,#d4af37 50%,#b8941f)}
 .tk-view{flex:1;min-width:0;overflow:hidden;display:flex;align-items:center}
 .tk-track{display:flex;width:max-content;animation:tk var(--tk-dur,60s) linear infinite}
@@ -179,3 +179,6 @@ body{top:0!important;position:static!important}
 .goog-text-highlight{background:none!important;box-shadow:none!important}
 font{vertical-align:inherit}
 .tr-note{padding:.6rem 1rem;text-align:center;font-size:.75rem;color:#d9c27a;background:#0e0c09}
+/* Menus déroulants toujours au-dessus de la barre Info */
+nav .group>.absolute,nav .language-dropdown,header.fixed .group>.absolute{z-index:60}
+@media (max-width:1023px){#mobile-menu{max-height:calc(100vh - 7.5rem);max-height:calc(100dvh - 7.5rem);overflow-y:auto;-webkit-overflow-scrolling:touch}}

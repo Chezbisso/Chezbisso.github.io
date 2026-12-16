@@ -428,23 +428,23 @@
             <div id="headerCarousel" class="h-full w-full">
                 <!-- Slide 1 -->
                 <div class="carousel-slide absolute inset-0 opacity-40 transition-opacity duration-1000">
-                    <img src="/images/ministres/opo.png" alt="Ministère" class="w-full h-full object-cover">
+                    <img src="images/ministres/opo.png" alt="Ministère" class="w-full h-full object-cover">
                 </div>
                 <!-- Slide 2 -->
                 <div class="carousel-slide absolute inset-0 opacity-40 transition-opacity duration-1000 hidden">
-                    <img src="/images/m.png" alt="Activités minières" class="w-full h-full object-cover">
+                    <img src="images/m.png" alt="Activités minières" class="w-full h-full object-cover">
                 </div>
                 <!-- Slide 3 -->
                 <div class="carousel-slide absolute inset-0 opacity-40 transition-opacity duration-1000 hidden">
-                    <img src="/images/mm.png" alt="Projets miniers" class="w-full h-full object-cover">
+                    <img src="images/mm.png" alt="Projets miniers" class="w-full h-full object-cover">
                 </div>
                 <!-- Slide 4 -->
                 <div class="carousel-slide absolute inset-0 opacity-40 transition-opacity duration-1000 hidden">
-                    <img src="/images/mmm.png" alt="Projets miniers" class="w-full h-full object-cover">
+                    <img src="images/mmm.png" alt="Projets miniers" class="w-full h-full object-cover">
                 </div>
                 <!-- Slide 5 -->
                 <div class="carousel-slide absolute inset-0 opacity-40 transition-opacity duration-1000 hidden">
-                    <img src="/images/mmmm.png" alt="Activités minières" class="w-full h-full object-cover">
+                    <img src="images/mmmm.png" alt="Activités minières" class="w-full h-full object-cover">
                 </div>
             </div>
 
@@ -1695,17 +1695,18 @@
         // Mobile menu toggle
         const mobileMenuButton = document.getElementById('mobile-menu-button');
         const mobileMenu = document.getElementById('mobile-menu');
-        
-        mobileMenuButton.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-            const icon = mobileMenuButton.querySelector('i');
-            if (mobileMenu.classList.contains('hidden')) {
-                feather.replace();
-            } else {
-                icon.setAttribute('data-feather', 'x');
-                feather.replace();
-            }
-        });
+        const setMobileMenu = (open) => {
+            mobileMenu.classList.toggle('hidden', !open);
+            mobileMenuButton.setAttribute('aria-expanded', open ? 'true' : 'false');
+            mobileMenuButton.innerHTML = '<i data-feather="' + (open ? 'x' : 'menu') + '"></i>';
+            feather.replace();
+            if (!open) closeMobileDropdowns(null);
+        };
+        mobileMenuButton.setAttribute('aria-expanded', 'false');
+        mobileMenuButton.addEventListener('click', () => setMobileMenu(mobileMenu.classList.contains('hidden')));
+        // Fermer le menu quand on choisit un lien, ou quand l'écran devient large
+        mobileMenu.addEventListener('click', (e) => { if (e.target.closest('a')) setMobileMenu(false); });
+        window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => { if (e.matches) setMobileMenu(false); });
 
         // FAQ toggle functionality
         document.querySelectorAll('.faq-toggle').forEach(button => {
@@ -1820,42 +1821,36 @@
         });
 
         // Gestion des menus déroulants mobiles
-document.querySelectorAll('.mobile-dropdown-toggle').forEach(button => {
-    button.addEventListener('click', function() {
-        const content = this.nextElementSibling;
-        const icon = this.querySelector('i');
-        
-            // Fermer tous les autres dropdowns
-            document.querySelectorAll('.mobile-dropdown-content').forEach(otherContent => {
-                if (otherContent !== content && !otherContent.classList.contains('hidden')) {
-                    otherContent.classList.add('hidden');
-                    const otherIcon = otherContent.previousElementSibling.querySelector('i');
-                    otherIcon.style.transform = 'rotate(0deg)';
+        function closeMobileDropdowns(except) {
+            document.querySelectorAll('.mobile-dropdown').forEach(dd => {
+                if (dd === except) return;
+                const c = dd.querySelector('.mobile-dropdown-content');
+                const tg = dd.querySelector('.mobile-dropdown-toggle');
+                if (c) c.classList.add('hidden');
+                if (tg) {
+                    tg.setAttribute('aria-expanded', 'false');
+                    const ic = tg.querySelector('svg, i');
+                    if (ic) ic.style.transform = 'rotate(0deg)';
                 }
             });
-            
-            // Basculer le dropdown actuel
-            content.classList.toggle('hidden');
-            
-            if (content.classList.contains('hidden')) {
-                icon.style.transform = 'rotate(0deg)';
-            } else {
-                icon.style.transform = 'rotate(180deg)';
-            }
-        });
-    });
-
-    // Fermer les dropdowns mobiles quand on clique ailleurs
-    document.addEventListener('click', function(e) {
-        if (!e.target.closest('.mobile-dropdown')) {
-            document.querySelectorAll('.mobile-dropdown-content').forEach(content => {
-                content.classList.add('hidden');
-            });
-            document.querySelectorAll('.mobile-dropdown-toggle i').forEach(icon => {
-                icon.style.transform = 'rotate(0deg)';
-            });
         }
-    });
+        document.querySelectorAll('.mobile-dropdown-toggle').forEach(button => {
+            button.setAttribute('aria-expanded', 'false');
+            button.addEventListener('click', function () {
+                const dd = this.closest('.mobile-dropdown');
+                const content = dd.querySelector('.mobile-dropdown-content');
+                closeMobileDropdowns(dd);
+                content.classList.toggle('hidden');
+                const open = !content.classList.contains('hidden');
+                this.setAttribute('aria-expanded', open ? 'true' : 'false');
+                const ic = this.querySelector('svg, i');
+                if (ic) ic.style.transform = open ? 'rotate(180deg)' : 'rotate(0deg)';
+            });
+        });
+        // Fermer les menus déroulants mobiles quand on clique ailleurs
+        document.addEventListener('click', function (e) {
+            if (!e.target.closest('.mobile-dropdown')) closeMobileDropdowns(null);
+        });
 
         // Animation des statistiques
         function animateCounter(element, target, duration = 2000) {

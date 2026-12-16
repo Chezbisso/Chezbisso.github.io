@@ -48,7 +48,6 @@ document.addEventListener('click',function(ev){
   if(AUTO[nl]){setCk('/fr/'+AUTO[nl]);location.reload()}
   else{clrCk();if(AUTO[was]||translated())location.reload();else apply(nl)}
  }
- var t=ev.target.closest('.mobile-dropdown-toggle');if(t&&!t.dataset.bound){var c=t.nextElementSibling;if(c)c.classList.toggle('hidden')}
 });
 document.addEventListener('DOMContentLoaded',function(){
  var y=new Date().getFullYear();
