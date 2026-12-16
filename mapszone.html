@@ -216,10 +216,14 @@
         .highlighted {
             background-color: #2ecc71;
         }
-    </style>
+    .map-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}.map-lang{display:flex;gap:.4rem}.map-lang button{cursor:pointer;padding:.35rem .8rem;border-radius:.4rem;border:2px solid #d4af37;background:#fff;color:#6b5314;font-weight:700}.map-lang button.lang-on{background:linear-gradient(135deg,#f7ef8a,#d4af37 50%,#b8941f);color:#1a1611}
+</style>
+<link rel="stylesheet" href="site.css">
+<style>.back-btn{display:inline-flex;align-items:center;gap:.5rem;margin:1rem 0;padding:.6rem 1.1rem;border-radius:.5rem;background:linear-gradient(135deg,#f7ef8a,#d4af37 50%,#b8941f);color:#1a1611;font-weight:700;text-decoration:none}</style>
 </head>
 <body>
     <div class="container">
+        <div class="map-bar"><a href="index.html#zones-exploitees" class="back-btn" data-i18n="mapback">← Retour à l’accueil</a><div class="map-lang" translate="no"><button type="button" data-lang="fr">FR</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="zh">中文</button></div></div>
         <header>
             <h1>Régions Minières du Congo-Brazzaville</h1>
             <p class="subtitle">Ministère des Industries Minières et de la Géologie</p>
@@ -324,7 +328,7 @@
 
         <footer>
             <p>Ministère des Industries Minières et de la Géologie - République du Congo</p>
-            <p>© 2023 - Tous droits réservés</p>
+            <p>© <span class="cur-year">2026</span> - Tous droits réservés</p>
         </footer>
     </div>
 
@@ -469,5 +473,5 @@
         // Activer une région par défaut
         activateRegion('A');
     </script>
-</body>
+<script src="site.js"></script></body>
 </html>

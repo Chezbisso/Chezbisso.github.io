@@ -69,155 +69,515 @@
         .language-selector:hover .language-dropdown {
             display: block;
         }
-    </style>
+        .carousel-slide {
+            transition: opacity 1s ease-in-out;
+        }
+
+        /* Styles pour les menus déroulants */
+        .group:hover .group-hover\:rotate-180 {
+            transform: rotate(180deg);
+        }
+        
+        .group:hover .group-hover\:visible {
+            visibility: visible;
+        }
+        
+        .group:hover .group-hover\:opacity-100 {
+            opacity: 1;
+        }
+        
+        /* Transition pour les dropdowns */
+        .transition-all {
+            transition: all 0.3s ease;
+        }
+        
+        /* Styles pour les dropdowns mobiles */
+        .mobile-dropdown-content {
+            transition: max-height 0.3s ease;
+        }
+
+         /* Styles pour le slider */
+    .slider-container {
+        position: relative;
+        overflow: hidden;
+        border-radius: 12px;
+        height: 400px;
+    }
+    
+    .slider {
+        display: flex;
+        transition: transform 0.5s ease-in-out;
+        height: 100%;
+    }
+    
+    .slide {
+        min-width: 100%;
+        position: relative;
+        height: 100%;
+    }
+    
+    .slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    
+    .slide-content {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(transparent, rgba(0,0,0,0.7));
+        color: white;
+        padding: 20px;
+    }
+    
+    .slider-nav {
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 10px;
+    }
+    
+    .slider-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background-color: rgba(255,255,255,0.5);
+        cursor: pointer;
+        transition: background-color 0.3s;
+    }
+    
+    .slider-dot.active {
+        background-color: #d4af37;
+    }
+    
+    .slider-arrow {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background-color: rgba(0,0,0,0.5);
+        color: white;
+        border: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background-color 0.3s;
+        z-index: 10;
+    }
+    
+    .slider-arrow:hover {
+        background-color: rgba(0,0,0,0.7);
+    }
+    
+    .slider-arrow.prev {
+        left: 15px;
+    }
+    
+    .slider-arrow.next {
+        right: 15px;
+    }
+    
+    /* Animation pour le contenu supplémentaire */
+    #more-content {
+        transition: all 0.3s ease-in-out;
+    }
+    
+    #more-content.show {
+        display: block;
+        animation: fadeIn 0.5s ease-in-out;
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    /* Style pour le bouton lire la suite */
+    #read-more-btn {
+        transition: all 0.3s ease;
+    }
+    
+    #read-more-btn.rotated i {
+        transform: rotate(180deg);
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+        .slider-container {
+            height: 300px;
+        }
+        
+        .slider-arrow {
+            width: 35px;
+            height: 35px;
+        }
+    }
+    </style>.
+<link rel="stylesheet" href="site.css">
 </head>
 <body class="bg-gray-50">
-    <!-- Navigation -->
-    <nav class="fixed w-full bg-white shadow-md z-50">
-        <div class="container mx-auto px-6 py-3 flex justify-between items-center">
-            <div class="flex items-center">
-                <img src="http://static.photos/black/200x200/10" alt="Logo Ministère" class="h-12 mr-3">
-                <span class="text-xl font-bold gold-text">Ministre des Industries Minières et de la Géologie</span>
-            </div>
-            <div class="hidden md:flex space-x-8 items-center">
-                <a href="#accueil" class="text-gray-800 hover:gold-text font-medium">Accueil</a>
-                <a href="#apropos" class="text-gray-800 hover:gold-text font-medium">À propos</a>
-                <!-- <a href="#services" class="text-gray-800 hover:gold-text font-medium">Services</a> -->
-                <a href="#projets" class="text-gray-800 hover:gold-text font-medium">Projets</a>
-                <a href="#zones-exploitees" class="text-gray-800 hover:gold-text font-medium">Géo</a>
-                <a href="#partenaires" class="text-gray-800 hover:gold-text font-medium">Partenaires</a>
-                <a href="#mediatheque" class="text-gray-800 hover:gold-text font-medium">Médiathèque</a>
-                <a href="#blog" class="text-gray-800 hover:gold-text font-medium">Actualités</a>
-                <a href="#contact" class="text-gray-800 hover:gold-text font-medium">Contact</a>
-                <div class="language-selector">
-                    <button class="gold-gradient text-gray-900 px-4 py-2 rounded-md hover:opacity-90 transition font-medium flex items-center">
-                        FR <i data-feather="chevron-down" class="ml-1 w-4 h-4"></i>
-                    </button>
-                    <div class="language-dropdown">
-                        <a href="#" class="flex items-center">
-                            <span class="mr-2">🇫🇷</span> Français
-                        </a>
-                        <a href="#" class="flex items-center">
-                            <span class="mr-2">🇬🇧</span> English
-                        </a>
-                        <a href="#" class="flex items-center">
-                            <span class="mr-2">🇨🇳</span> 中文
-                        </a>
-                    </div>
-                </div>
-            </div>
-            <button class="md:hidden focus:outline-none" id="mobile-menu-button">
-                <i data-feather="menu"></i>
-            </button>
-        </div>
-        <!-- Mobile menu -->
-        <div class="md:hidden hidden bg-white w-full px-6 py-3" id="mobile-menu">
-            <div class="flex flex-col space-y-4">
-                <a href="#accueil" class="text-gray-800 hover:gold-text">Accueil</a>
-                <a href="#apropos" class="text-gray-800 hover:gold-text">À propos</a>
-                <a href="#services" class="text-gray-800 hover:gold-text">Services</a>
-                <a href="#projets" class="text-gray-800 hover:gold-text">Projets</a>
-                <a href="#zones-exploitees" class="text-gray-800 hover:gold-text">Zones Exploitées</a>
-                <a href="#partenaires" class="text-gray-800 hover:gold-text">Partenaires</a>
-                <a href="#mediatheque" class="text-gray-800 hover:gold-text">Médiathèque</a>
-                <a href="#blog" class="text-gray-800 hover:gold-text">Actualités</a>
-                <a href="#contact" class="text-gray-800 hover:gold-text">Contact</a>
-                <div class="pt-2 border-t border-gray-200">
-                    <p class="text-sm font-medium text-gray-500 mb-2">Langue / Language</p>
-                    <div class="flex space-x-2">
-                        <button class="gold-gradient text-gray-900 px-3 py-1 rounded text-sm font-medium">FR</button>
-                        <button class="bg-gray-200 text-gray-700 px-3 py-1 rounded text-sm font-medium">EN</button>
-                        <button class="bg-gray-200 text-gray-700 px-3 py-1 rounded text-sm font-medium">中文</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </nav>
 
-    <!-- Hero Section -->
-<section id="accueil" class="hero-gradient pt-32 pb-20 text-white" id="vanta-globe">
-    <div class="container mx-auto px-6">
-        <div class="flex flex-col md:flex-row items-center">
-            <div class="md:w-1/2 mb-10 md:mb-0" data-aos="fade-right">
-                <h1 class="text-4xl md:text-5xl font-bold mb-6">Développement durable des ressources minières du Congo</h1>
-                <p class="text-xl mb-8">Promouvoir une exploitation minière responsable au service du développement économique national.</p>
-                <div class="flex space-x-4">
-                    <a href="#services" class="gold-gradient text-gray-900 font-bold py-3 px-6 rounded-lg transition hover:opacity-90">Demandes en ligne</a>
-                    <a href="#projets" class="border-2 border-white hover:bg-white hover:text-gray-900 font-bold py-3 px-6 rounded-lg transition">Opportunités</a>
+        <!-- Navigation -->
+<nav class="fixed w-full bg-white shadow-md z-50">
+    <div class="container mx-auto px-6 py-3 flex justify-between items-center">
+        <div class="flex items-center nav-brand">
+            <img src="images/Coat_of_arms_of_the_Republic_of_the_Congo.svg" alt="Logo Ministère" class="h-12 mr-3">
+            <span class="text-xl font-bold gold-text" style="font-size: medium;">Ministre des Industries Minières et de la Géologie</span>
+        </div>
+        
+        <div class="hidden lg:flex lg:space-x-1 xl:space-x-4 items-center">
+            <!-- Accueil -->
+            <a href="#accueil" class="text-gray-800 hover:gold-text font-medium px-2 xl:px-3 py-2 nav-link">Accueil</a>
+            
+            <!-- À propos -->
+            <div class="relative group"><button class="text-gray-800 hover:gold-text font-medium px-2 xl:px-3 py-2 flex items-center nav-link focus:outline-none" aria-haspopup="true"><span data-i18n="ministry">Le ministère</span><i data-feather="chevron-down" class="ml-1 w-4 h-4"></i></button><div class="absolute left-0 mt-2 w-64 dd-menu bg-white rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all"><div class="py-2"><a href="historique.html" class="block px-4 py-3 text-gray-800 hover:bg-amber-50"><span class="flex items-center"><i data-feather="clock" class="w-4 h-4 mr-3 gold-text"></i><span data-i18n="history">Historique</span></span></a><a href="biographie-urbain-fiacre-opo.html" class="block px-4 py-3 text-gray-800 hover:bg-amber-50"><span class="flex items-center"><i data-feather="user" class="w-4 h-4 mr-3 gold-text"></i><span data-i18n="minister">Le ministre</span></span></a><a href="le-ministere.html#cabinet" class="block px-4 py-3 text-gray-800 hover:bg-amber-50"><span class="flex items-center"><i data-feather="briefcase" class="w-4 h-4 mr-3 gold-text"></i><span data-i18n="cabinet">Cabinet</span></span></a><a href="le-ministere.html#directions-generales" class="block px-4 py-3 text-gray-800 hover:bg-amber-50"><span class="flex items-center"><i data-feather="layers" class="w-4 h-4 mr-3 gold-text"></i><span data-i18n="dg">Directions Générales</span></span></a><a href="le-ministere.html#directions-departementales" class="block px-4 py-3 text-gray-800 hover:bg-amber-50"><span class="flex items-center"><i data-feather="map-pin" class="w-4 h-4 mr-3 gold-text"></i><span data-i18n="dd">Directions Départementales</span></span></a></div></div></div>
+            
+            <!-- Services et Procédures - Menu déroulant -->
+            <div class="relative group">
+                <button class="text-gray-800 hover:gold-text font-medium px-2 xl:px-3 py-2 nav-link flex items-center focus:outline-none">
+                    Services et Procédures
+                    <i data-feather="chevron-down" class="ml-1 w-4 h-4 transition-transform group-hover:rotate-180"></i>
+                </button>
+                <div class="absolute left-0 mt-2 w-64 dd-menu bg-white rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 border border-gray-200">
+                    <div class="py-2">
+                        <a href="#services" class="block px-4 py-3 text-gray-800 hover:bg-amber-50 hover:gold-text border-b border-gray-100">
+                            <div class="flex items-center">
+                                <i data-feather="file-text" class="w-4 h-4 mr-3 gold-text"></i>
+                                <span>Services et Autorisations</span>
+                            </div>
+                        </a>
+                        <a href="#kimberley" class="block px-4 py-3 text-gray-800 hover:bg-amber-50 hover:gold-text border-b border-gray-100">
+                            <div class="flex items-center">
+                                <i data-feather="award" class="w-4 h-4 mr-3 gold-text"></i>
+                                <span>Processus Kimberley</span>
+                            </div>
+                        </a>
+                        <a href="#digitalisation" class="block px-4 py-3 text-gray-800 hover:bg-amber-50 hover:gold-text">
+                            <div class="flex items-center">
+                                <i data-feather="cloud" class="w-4 h-4 mr-3 gold-text"></i>
+                                <span>Digitalisation des Titres</span>
+                            </div>
+                        </a>
+                    </div>
                 </div>
             </div>
-            <div class="md:w-1/2 flex justify-center" data-aos="fade-left">
-                <div class="relative w-full max-w-2xl">
-                    <div class="relative aspect-w-16 aspect-h-9 rounded-lg shadow-2xl overflow-hidden mining-icon">
-                        <iframe 
-                            class="w-full h-64 md:h-80 lg:h-96 rounded-lg"
-                            src="https://www.youtube.com/embed/rg9k-a3X0vY?si=1gOkF2GLobbHOdr7?rel=0&modestbranding=1&autohide=1&showinfo=0" 
-                            title="Présentation du Ministère des Industries Minières et de la Géologie"
-                            frameborder="0" 
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                            allowfullscreen>
-                        </iframe>
+            
+            <!-- Projets et Données - Menu déroulant -->
+            <div class="relative group">
+                <button class="text-gray-800 hover:gold-text font-medium px-2 xl:px-3 py-2 nav-link flex items-center focus:outline-none">
+                    Projets et Données
+                    <i data-feather="chevron-down" class="ml-1 w-4 h-4 transition-transform group-hover:rotate-180"></i>
+                </button>
+                <div class="absolute left-0 mt-2 w-64 dd-menu bg-white rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 border border-gray-200">
+                    <div class="py-2">
+                        <a href="#projets" class="block px-4 py-3 text-gray-800 hover:bg-amber-50 hover:gold-text border-b border-gray-100">
+                            <div class="flex items-center">
+                                <i data-feather="trending-up" class="w-4 h-4 mr-3 gold-text"></i>
+                                <span>Projets en Cours</span>
+                            </div>
+                        </a>
+                        <a href="#statistiques" class="block px-4 py-3 text-gray-800 hover:bg-amber-50 hover:gold-text border-b border-gray-100">
+                            <div class="flex items-center">
+                                <i data-feather="bar-chart-2" class="w-4 h-4 mr-3 gold-text"></i>
+                                <span>Statistiques Minières</span>
+                            </div>
+                        </a>
+                        <a href="#zones-exploitees" class="block px-4 py-3 text-gray-800 hover:bg-amber-50 hover:gold-text">
+                            <div class="flex items-center">
+                                <i data-feather="map" class="w-4 h-4 mr-3 gold-text"></i>
+                                <span>Cartographie Géo</span>
+                            </div>
+                        </a>
                     </div>
-                    <div class="absolute inset-0 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300">
-                        <div class="bg-black bg-opacity-50 rounded-full p-4">
-                            <i data-feather="play" class="text-white w-8 h-8"></i>
+                </div>
+            </div>
+            
+            <!-- Partenaires -->
+            <a href="#partenaires" class="text-gray-800 hover:gold-text font-medium px-2 xl:px-3 py-2 nav-link">Partenaires</a>
+            
+            <!-- Presse - Menu déroulant -->
+            <div class="relative group">
+                <button class="text-gray-800 hover:gold-text font-medium px-2 xl:px-3 py-2 nav-link flex items-center focus:outline-none">
+                    <span data-i18n="press">Presse</span>
+                    <i data-feather="chevron-down" class="ml-1 w-4 h-4 transition-transform group-hover:rotate-180"></i>
+                </button>
+                <div class="absolute left-0 mt-2 w-64 dd-menu bg-white rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 border border-gray-200">
+                    <div class="py-2">
+                        <a href="#mediatheque" class="block px-4 py-3 text-gray-800 hover:bg-amber-50 hover:gold-text border-b border-gray-100">
+                            <div class="flex items-center">
+                                <i data-feather="database" class="w-4 h-4 mr-3 gold-text"></i>
+                                <span>Médiathèque</span>
+                            </div>
+                        </a>
+                        <a href="#seminaires" class="block px-4 py-3 text-gray-800 hover:bg-amber-50 hover:gold-text border-b border-gray-100">
+                            <div class="flex items-center">
+                                <i data-feather="calendar" class="w-4 h-4 mr-3 gold-text"></i>
+                                <span>Événements</span>
+                            </div>
+                        </a>
+                        <a href="#blog" class="block px-4 py-3 text-gray-800 hover:bg-amber-50 hover:gold-text">
+                            <div class="flex items-center">
+                                <i data-feather="file-text" class="w-4 h-4 mr-3 gold-text"></i>
+                                <span>Actualités et Blog</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contact -->
+            <a href="#contact" class="text-gray-800 hover:gold-text font-medium px-2 xl:px-3 py-2 nav-link">Contact</a>
+            
+            <!-- Sélecteur de langue -->
+            <div class="language-selector ml-4">
+                <button class="gold-gradient text-gray-900 px-4 py-2 rounded-md hover:opacity-90 transition font-medium flex items-center">
+                    <span id="lang-current">FR</span> <i data-feather="chevron-down" class="ml-1 w-4 h-4"></i>
+                </button>
+                <div class="language-dropdown">
+                    <a href="#" data-lang="fr" class="flex items-center">
+                        <span class="mr-2">🇫🇷</span> Français
+                    </a>
+                    <a href="#" data-lang="en" class="flex items-center">
+                        <span class="mr-2">🇬🇧</span> English
+                    </a>
+                    <a href="#" data-lang="zh" class="flex items-center">
+                        <span class="mr-2">🇨🇳</span> 中文
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <button class="lg:hidden focus:outline-none" id="mobile-menu-button">
+            <i data-feather="menu"></i>
+        </button>
+    </div>
+
+    <!-- Mobile menu -->
+    <div class="lg:hidden hidden bg-white w-full px-6 py-3" id="mobile-menu">
+        <div class="flex flex-col space-y-4">
+            <a href="#accueil" class="text-gray-800 hover:gold-text py-2">Accueil</a>
+            <div class="mobile-dropdown"><button class="mobile-dropdown-toggle w-full flex justify-between items-center text-gray-800 py-2"><span data-i18n="ministry">Le ministère</span><i data-feather="chevron-down" class="w-4 h-4"></i></button><div class="mobile-dropdown-content hidden pl-4 mt-2 space-y-2"><a href="historique.html" class="block text-gray-600 py-1" data-i18n="history">Historique</a><a href="biographie-urbain-fiacre-opo.html" class="block text-gray-600 py-1" data-i18n="minister">Le ministre</a><a href="le-ministere.html#cabinet" class="block text-gray-600 py-1" data-i18n="cabinet">Cabinet</a><a href="le-ministere.html#directions-generales" class="block text-gray-600 py-1" data-i18n="dg">Directions Générales</a><a href="le-ministere.html#directions-departementales" class="block text-gray-600 py-1" data-i18n="dd">Directions Départementales</a></div></div>
+            
+            <!-- Mobile dropdown - Services et Procédures -->
+            <div class="mobile-dropdown">
+                <button class="mobile-dropdown-toggle w-full flex justify-between items-center text-gray-800 hover:gold-text py-2 focus:outline-none">
+                    Services et Procédures
+                    <i data-feather="chevron-down" class="w-4 h-4 transform transition-transform"></i>
+                </button>
+                <div class="mobile-dropdown-content hidden pl-4 mt-2 space-y-2">
+                    <a href="#services" class="block text-gray-600 hover:gold-text py-1">Services et Autorisations</a>
+                    <a href="#kimberley" class="block text-gray-600 hover:gold-text py-1">Processus Kimberley</a>
+                    <a href="#digitalisation" class="block text-gray-600 hover:gold-text py-1">Digitalisation des Titres</a>
+                </div>
+            </div>
+            
+            <!-- Mobile dropdown - Projets et Données -->
+            <div class="mobile-dropdown">
+                <button class="mobile-dropdown-toggle w-full flex justify-between items-center text-gray-800 hover:gold-text py-2 focus:outline-none">
+                    Projets et Données
+                    <i data-feather="chevron-down" class="w-4 h-4 transform transition-transform"></i>
+                </button>
+                <div class="mobile-dropdown-content hidden pl-4 mt-2 space-y-2">
+                    <a href="#projets" class="block text-gray-600 hover:gold-text py-1">Projets en Cours</a>
+                    <a href="#statistiques" class="block text-gray-600 hover:gold-text py-1">Statistiques Minières</a>
+                    <a href="#zones-exploitees" class="block text-gray-600 hover:gold-text py-1">Cartographie Géo</a>
+                </div>
+            </div>
+            
+            <a href="#partenaires" class="text-gray-800 hover:gold-text py-2">Partenaires</a>
+            
+            <!-- Mobile dropdown - Presse -->
+            <div class="mobile-dropdown">
+                <button class="mobile-dropdown-toggle w-full flex justify-between items-center text-gray-800 hover:gold-text py-2 focus:outline-none">
+                    <span data-i18n="press">Presse</span>
+                    <i data-feather="chevron-down" class="w-4 h-4 transform transition-transform"></i>
+                </button>
+                <div class="mobile-dropdown-content hidden pl-4 mt-2 space-y-2">
+                    <a href="#mediatheque" class="block text-gray-600 hover:gold-text py-1">Médiathèque</a>
+                    <a href="#seminaires" class="block text-gray-600 hover:gold-text py-1">Événements</a>
+                    <a href="#blog" class="block text-gray-600 hover:gold-text py-1">Actualités et Blog</a>
+                </div>
+            </div>
+            
+            <a href="#contact" class="text-gray-800 hover:gold-text py-2">Contact</a>
+            
+            <div class="pt-2 border-t border-gray-200">
+                <p class="text-sm font-medium text-gray-500 mb-2">Langue / Language</p>
+                <div class="flex space-x-2">
+                    <button data-lang="fr" class="gold-gradient text-gray-900 px-3 py-1 rounded text-sm font-medium">FR</button>
+                    <button data-lang="en" class="bg-gray-200 text-gray-700 px-3 py-1 rounded text-sm font-medium">EN</button>
+                    <button data-lang="zh" class="bg-gray-200 text-gray-700 px-3 py-1 rounded text-sm font-medium">中文</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+    <!-- Hero Section avec Carrousel Dynamique -->
+    <section id="accueil" class="hero-gradient pt-40 pb-20 text-white relative overflow-hidden">
+        <div class="absolute inset-0 z-0">
+
+            <!-- Carrousel d'images/vidéos -->
+            <div id="headerCarousel" class="h-full w-full">
+                <!-- Slide 1 -->
+                <div class="carousel-slide absolute inset-0 opacity-40 transition-opacity duration-1000">
+                    <img src="/images/ministres/opo.png" alt="Ministère" class="w-full h-full object-cover">
+                </div>
+                <!-- Slide 2 -->
+                <div class="carousel-slide absolute inset-0 opacity-40 transition-opacity duration-1000 hidden">
+                    <img src="/images/m.png" alt="Activités minières" class="w-full h-full object-cover">
+                </div>
+                <!-- Slide 3 -->
+                <div class="carousel-slide absolute inset-0 opacity-40 transition-opacity duration-1000 hidden">
+                    <img src="/images/mm.png" alt="Projets miniers" class="w-full h-full object-cover">
+                </div>
+                <!-- Slide 4 -->
+                <div class="carousel-slide absolute inset-0 opacity-40 transition-opacity duration-1000 hidden">
+                    <img src="/images/mmm.png" alt="Projets miniers" class="w-full h-full object-cover">
+                </div>
+                <!-- Slide 5 -->
+                <div class="carousel-slide absolute inset-0 opacity-40 transition-opacity duration-1000 hidden">
+                    <img src="/images/mmmm.png" alt="Activités minières" class="w-full h-full object-cover">
+                </div>
+            </div>
+
+            <div class="absolute inset-0 opacity-50"></div>
+        </div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-2/3 lg:w-3/5 mb-10 md:mb-0" data-aos="fade-right">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-6">Développement durable des ressources minerales et minières du Congo</h1>
+                    <p class="text-xl mb-8">Promouvoir une exploitation minière responsable au service du développement économique national.</p>
+                    <div class="flex space-x-4">
+                        <a href="#services" class="gold-gradient text-gray-900 font-bold py-3 px-6 rounded-lg transition hover:opacity-90">Demandes en ligne</a>
+                        <a href="#projets" class="border-2 border-white hover:bg-white hover:text-gray-900 font-bold py-3 px-6 rounded-lg transition">Projets en cours</a>
+                    </div>
+                </div>
+                
+
+
+            </div>
+        </div>
+        
+        <!-- Contrôles du carrousel -->
+        <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 z-20 flex space-x-2">
+            <button class="carousel-indicator w-3 h-3 rounded-full bg-white bg-opacity-50 hover:bg-opacity-100 transition" data-slide="0"></button>
+            <button class="carousel-indicator w-3 h-3 rounded-full bg-white bg-opacity-50 hover:bg-opacity-100 transition" data-slide="1"></button>
+            <button class="carousel-indicator w-3 h-3 rounded-full bg-white bg-opacity-50 hover:bg-opacity-100 transition" data-slide="2"></button>
+            <button class="carousel-indicator w-3 h-3 rounded-full bg-white bg-opacity-50 hover:bg-opacity-100 transition" data-slide="3"></button>
+            <button class="carousel-indicator w-3 h-3 rounded-full bg-white bg-opacity-50 hover:bg-opacity-100 transition" data-slide="4"></button>
+        </div>
+    </section>
+
+    <!-- Minister's Message with Slider -->
+<section class="bg-white py-16">
+    <div class="container mx-auto px-6">
+        <div class="flex flex-col md:flex-row items-center bg-gray-100 rounded-xl overflow-hidden">
+            <!-- Slider Container -->
+            <div class="md:w-1/3">
+                <div class="slider-container h-full">
+                    <div class="slider h-full">
+                        <!-- Slide 1 -->
+                        <div class="slide">
+                            <img src="images/urbain-opo.jpg" alt="Ministre Urbain Fiacre OPO" class="w-full h-full object-cover">
+                            <div class="slide-content">
+                                <!-- <p class="text-sm">Ministre Pierre OBA lors d'une conférence</p> -->
+                            </div>
+                        </div>
+                        <!-- Slide 2 -->
+                        <div class="slide">
+                            <img src="images/ufo.jpg" alt="Ministre Urbain Fiacre OPO" class="w-full h-full object-cover">
+                            <div class="slide-content">
+                                <!-- <p class="text-sm">Visite sur un site minier</p> -->
+                            </div>
+                        </div>
+                        <!-- Slide 3 -->
+                        <div class="slide">
+                            <img src="images/fiacre.jpg" alt="Ministre Urbain Fiacre OPO" class="w-full h-full object-cover">
+                            <div class="slide-content">
+                                <!-- <p class="text-sm">Signature d'accords internationaux</p> -->
+                            </div>
                         </div>
                     </div>
+                    
+                    <!-- Navigation Arrows -->
+                    <button class="slider-arrow prev">
+                        <i data-feather="chevron-left"></i>
+                    </button>
+                    <button class="slider-arrow next">
+                        <i data-feather="chevron-right"></i>
+                    </button>
+                    
+                    <!-- Dots Navigation -->
+                    <div class="slider-nav">
+                        <div class="slider-dot active" data-slide="0"></div>
+                        <div class="slider-dot" data-slide="1"></div>
+                        <div class="slider-dot" data-slide="2"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Message Content -->
+            <div class="md:w-2/3 p-8" data-aos="fade-up">
+                <h2 class="text-3xl font-bold gold-text mb-6">Le Ministre</h2>
+                
+                <div class="text-gray-700 mb-6 space-y-4">
+                    <p class="leading-relaxed">
+                        La nécessité d'arrimer l'administration publique à internet, notamment, les départements ministériels devient une condition sine qua none du progrès. Le Gouvernement vise à en faire un pilier de développement socio-économique d'une part, et un facteur clé de la réduction de la fracture numérique d'autre part.
+                    </p>
+                    
+                    <p class="leading-relaxed">
+                        C'est dans cette perspective que le ministère des Industries Minières et de la Géologie entend se présenter via les nouvelles technologies de l'information et de communication (NTIC). Ce, pour disposer des données cartographiques en ligne, afin de susciter l'intérêt des investisseurs miniers, des chercheurs et des étudiants via son site web.
+                    </p>
+                    
+                    <div id="more-content" class="hidden space-y-4">
+                        <p class="leading-relaxed">
+                            Ce site est donc une plateforme qui permet au public de lire la vitrine documentaire et d'informations du ministère des Industries Minières et de la Géologie en temps réel. Il permet ainsi de s'arrimer aux nouvelles technologies de l'information et de communication (NTIC) ainsi que de demeurer dans les exigences de la Conférence Internationale de la Région des Grands Lacs (C.I.R.G.L) et du Processus de Kimberley.
+                        </p>
+                        
+                        <p class="leading-relaxed">
+                            Je suis donc heureux de vous voir nombreux contribuer au développement de cet espace qui facilite les personnes âgées ou à mobilité réduite ainsi que celles qui habitent dans des endroits isolés et qui ont des difficultés à se déplacer. Elles pourront désormais accéder depuis leurs situations géographiques aux services de l'administration des mines.
+                        </p>
+                        
+                        <p class="leading-relaxed">
+                            C'est dans ce sens que nous ferons des initiations dans le cyber espace de notre département eu égard à la politique du Gouvernement en matière du numérique. Ce qui correspond à la vision de son Excellence Monsieur Denis SASSOU NGUESSO, Président de la République, Chef de l'Etat, « continuons la marche » qui repose sur deux piliers essentiels : la modernisation et l'industrialisation pour « Soutenir la science, particulièrement la recherche appliquée, et promouvoir la maîtrise des technologies en phase avec les besoins du développement ».
+                        </p>
+                        
+                        <!-- <p class="leading-relaxed font-semibold gold-text"> -->
+                        <p class="leading-relaxed">
+
+                            Je vous remercie.
+                        </p>
+                    </div>
+                    
+                    <button id="read-more-btn" class="gold-text font-medium hover:text-amber-700 flex items-center transition duration-300">
+                        Lire la suite <i data-feather="chevron-down" class="ml-1 w-4 h-4"></i>
+                    </button>
+                </div>
+                
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center pt-4 border-t border-gray-300 gap-4">
+                    <div class="flex items-center">
+                        <div class="h-1 gold-gradient w-16 mr-4"></div>
+                        <span class="font-bold gold-text">Urbain Fiacre OPO - Ministre des Industries Minières et de la Géologie</span>
+                    </div>
+                    
+                    <a href="biographie-urbain-fiacre-opo.html" class="gold-gradient text-gray-900 font-bold py-2 px-6 rounded-lg transition hover:opacity-90 flex items-center">
+                        Biographie <i data-feather="user" class="ml-2 w-4 h-4"></i>
+                    </a>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-    <!-- Minister's Message -->
-    <section class="bg-white py-16">
-        <div class="container mx-auto px-6">
-            <div class="flex flex-col md:flex-row items-center bg-gray-100 rounded-xl overflow-hidden shadow-lg">
-                <div class="md:w-1/3">
-                    <img src="http://static.photos/people/640x360/7" alt="Ministre" class="w-full h-full object-cover">
-                </div>
-                <div class="md:w-2/3 p-8" data-aos="fade-up">
-                    <h2 class="text-3xl font-bold gold-text mb-6">Message du Ministre</h2>
-                    <p class="text-gray-700 mb-4">"Le secteur minier constitue un pilier essentiel de notre économie nationale. Notre ministère s'engage à promouvoir une exploitation responsable et durable de nos ressources minières, au bénéfice de tous les Congolais."</p>
-                    <p class="text-gray-700 mb-6">Nous modernisons nos services pour faciliter les démarches des artisans, coopératives et investisseurs, tout en veillant au respect de nos réglementations et à la protection de notre environnement.</p>
-                    <div class="flex items-center">
-                        <div class="h-1 gold-gradient w-16 mr-4"></div>
-                        <span class="font-bold gold-text">Ministre des Industries Minières et de la Géologie</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="apropos" class="py-16 light-bg">
-        <div class="container mx-auto px-6">
-            <h2 class="text-3xl font-bold text-center gold-text mb-16" data-aos="fade-up">À propos du Ministère</h2>
-            <div class="grid md:grid-cols-3 gap-8">
-                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition" data-aos="fade-up" data-aos-delay="100">
-                    <div class="bg-amber-50 w-16 h-16 rounded-full flex items-center justify-center mb-6">
-                        <i data-feather="book" class="gold-text w-8 h-8"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-4 gold-text">Histoire</h3>
-                    <p class="text-gray-600">Créé en 1960, notre ministère a accompagné l'évolution du secteur minier congolais, contribuant au développement économique du pays.</p>
-                </div>
-                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition" data-aos="fade-up" data-aos-delay="200">
-                    <div class="bg-amber-50 w-16 h-16 rounded-full flex items-center justify-center mb-6">
-                        <i data-feather="target" class="gold-text w-8 h-8"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-4 gold-text">Missions</h3>
-                    <p class="text-gray-600">Élaboration de la politique minière, réglementation du secteur, promotion des investissements et contrôle des activités minières.</p>
-                </div>
-                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition" data-aos="fade-up" data-aos-delay="300">
-                    <div class="bg-amber-50 w-16 h-16 rounded-full flex items-center justify-center mb-6">
-                        <i data-feather="users" class="gold-text w-8 h-8"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-4 gold-text">Organisation</h3>
-                    <p class="text-gray-600">Direction générale, directions techniques spécialisées et services déconcentrés dans les régions minières du pays.</p>
-                </div>
-            </div>
-        </div>
-    </section>
 
     <!-- Services Section -->
     <section id="services" class="py-16 bg-white">
@@ -313,16 +673,208 @@
         </div>
     </section>
 
+    <!-- Processus de Kimberley Section -->
+    <section id="kimberley" class="py-16 light-bg">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center gold-text mb-4" data-aos="fade-up">Processus de Kimberley</h2>
+            <p class="text-center text-gray-600 mb-16 max-w-2xl mx-auto" data-aos="fade-up">Certification des diamants bruts pour prévenir le commerce des diamants de conflit</p>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div data-aos="fade-right">
+                    <h3 class="text-2xl font-bold gold-text mb-6">Certificats et Autorisations</h3>
+                    <p class="text-gray-600 mb-6">Le Processus de Kimberley est un système international de certification qui régule le commerce des diamants bruts pour empêcher que les diamants de conflit ne financent des guerres.</p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="bg-amber-100 p-2 rounded-full mr-4">
+                                <i data-feather="file-text" class="gold-text w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold gold-text">Certificat Kimberley</h4>
+                                <p class="text-gray-600">Document obligatoire pour l'exportation de diamants bruts</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-amber-100 p-2 rounded-full mr-4">
+                                <i data-feather="shield" class="gold-text w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold gold-text">Autorisation d'Exportation</h4>
+                                <p class="text-gray-600">Délivrée après vérification de la conformité des diamants</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <button class="gold-gradient text-gray-900 font-bold py-3 px-6 rounded-lg transition hover:opacity-90">
+                            Télécharger les formulaires
+                        </button>
+                    </div>
+                </div>
+                
+                <div data-aos="fade-left">
+                    <div class="bg-white rounded-xl p-8 shadow-lg">
+                        <h4 class="text-xl font-bold gold-text mb-4">Documents disponibles</h4>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center p-4 border border-gray-200 rounded-lg">
+                                <div>
+                                    <h5 class="font-bold">Guide du Processus de Kimberley</h5>
+                                    <p class="text-sm text-gray-600">PDF - 1.2 MB</p>
+                                </div>
+                                <button class="gold-text hover:text-amber-700">
+                                    <i data-feather="download" class="w-5 h-5"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="flex justify-between items-center p-4 border border-gray-200 rounded-lg">
+                                <div>
+                                    <h5 class="font-bold">Formulaire de demande de certificat</h5>
+                                    <p class="text-sm text-gray-600">PDF - 0.8 MB</p>
+                                </div>
+                                <button class="gold-text hover:text-amber-700">
+                                    <i data-feather="download" class="w-5 h-5"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="flex justify-between items-center p-4 border border-gray-200 rounded-lg">
+                                <div>
+                                    <h5 class="font-bold">Règlementation nationale PK</h5>
+                                    <p class="text-sm text-gray-600">PDF - 2.1 MB</p>
+                                </div>
+                                <button class="gold-text hover:text-amber-700">
+                                    <i data-feather="download" class="w-5 h-5"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Digitalisation des Titres Miniers Section -->
+    <section id="digitalisation" class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center gold-text mb-4" data-aos="fade-up">Digitalisation des Titres Miniers</h2>
+            <p class="text-center text-gray-600 mb-16 max-w-2xl mx-auto" data-aos="fade-up">Modernisation du système de gestion et délivrance des titres miniers</p>
+            
+            <div class="flex flex-col lg:flex-row gap-12 items-center">
+                <div class="lg:w-1/2" data-aos="fade-right">
+                    <div class="bg-white rounded-xl p-8 shadow-lg">
+                        <h3 class="text-2xl font-bold gold-text mb-6">Plateforme de Gestion Numérique</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="bg-green-100 p-3 rounded-full mr-4">
+                                    <i data-feather="check-circle" class="text-green-600 w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold gold-text mb-1">Dépôt en ligne des demandes</h4>
+                                    <p class="text-gray-600">Soumettez vos demandes de titres miniers 24h/24 depuis n'importe où</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-green-100 p-3 rounded-full mr-4">
+                                    <i data-feather="check-circle" class="text-green-600 w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold gold-text mb-1">Suivi en temps réel</h4>
+                                    <p class="text-gray-600">Consultez l'état d'avancement de votre dossier en temps réel</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-green-100 p-3 rounded-full mr-4">
+                                    <i data-feather="check-circle" class="text-green-600 w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold gold-text mb-1">Paiement électronique</h4>
+                                    <p class="text-gray-600">Effectuez vos paiements en ligne de manière sécurisée</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                    <i data-feather="clock" class="text-blue-600 w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold gold-text mb-1">Titres dématérialisés</h4>
+                                    <p class="text-gray-600">Recevez vos titres miniers sous format numérique certifié</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8 flex flex-wrap gap-4">
+                            <button class="gold-gradient text-gray-900 font-bold py-3 px-6 rounded-lg transition hover:opacity-90">
+                                Accéder à la plateforme
+                            </button>
+                            <button class="border-2 border-amber-500 gold-text hover:gold-gradient hover:text-gray-900 font-bold py-3 px-6 rounded-lg transition">
+                                Guide d'utilisation
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lg:w-1/2" data-aos="fade-left">
+                    <div class="bg-gray-800 rounded-xl p-8 text-white">
+                        <h3 class="text-2xl font-bold text-amber-400 mb-6">Avantages de la Digitalisation</h3>
+                        
+                        <div class="space-y-4 mb-8">
+                            <div class="flex items-center">
+                                <div class="bg-amber-500 w-8 h-8 rounded-full flex items-center justify-center mr-4">
+                                    <span class="text-white font-bold">1</span>
+                                </div>
+                                <span>Réduction des délais de traitement de 60%</span>
+                            </div>
+                            
+                            <div class="flex items-center">
+                                <div class="bg-amber-500 w-8 h-8 rounded-full flex items-center justify-center mr-4">
+                                    <span class="text-white font-bold">2</span>
+                                </div>
+                                <span>Transparence totale du processus</span>
+                            </div>
+                            
+                            <div class="flex items-center">
+                                <div class="bg-amber-500 w-8 h-8 rounded-full flex items-center justify-center mr-4">
+                                    <span class="text-white font-bold">3</span>
+                                </div>
+                                <span>Élimination des déplacements inutiles</span>
+                            </div>
+                            
+                            <div class="flex items-center">
+                                <div class="bg-amber-500 w-8 h-8 rounded-full flex items-center justify-center mr-4">
+                                    <span class="text-white font-bold">4</span>
+                                </div>
+                                <span>Archivage sécurisé des documents</span>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-amber-900 rounded-lg p-6">
+                            <h4 class="font-bold text-amber-400 mb-3">Prochaines étapes</h4>
+                            <ul class="space-y-2 text-amber-200">
+                                <li>• Intégration du système de géolocalisation des titres</li>
+                                <li>• Mise en place de la signature électronique avancée</li>
+                                <li>• Interconnexion avec les autres administrations</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Projects Section -->
     <section id="projets" class="py-16 light-bg">
         <div class="container mx-auto px-6">
-            <h2 class="text-3xl font-bold text-center gold-text mb-4" data-aos="fade-up">Projets & Opportunités d'Investissement</h2>
+            <h2 class="text-3xl font-bold text-center gold-text mb-4" data-aos="fade-up">Projets en Cours d'Investissement</h2>
             <p class="text-center text-gray-600 mb-16 max-w-2xl mx-auto" data-aos="fade-up">Découvrez les grands projets miniers en cours et les opportunités d'affaires</p>
             
             <div class="grid md:grid-cols-2 gap-8">
                 <!-- Project 1 -->
                 <div class="bg-white rounded-xl overflow-hidden shadow-lg" data-aos="fade-right">
-                    <img src="http://static.photos/construction/640x360/1" alt="Projet Potasse" class="w-full h-64 object-cover">
+                    <img src="https://etatdelieucongo242.home.blog/wp-content/uploads/2019/07/fb_img_15585540510956954-4.jpg" alt="Projet Potasse" class="w-full h-64 object-cover">
                     <div class="p-6">
                         <div class="flex justify-between items-center mb-4">
                             <span class="bg-amber-100 text-amber-800 text-sm font-medium px-3 py-1 rounded-full">En cours</span>
@@ -341,7 +893,7 @@
                 
                 <!-- Project 2 -->
                 <div class="bg-white rounded-xl overflow-hidden shadow-lg" data-aos="fade-left">
-                    <img src="http://static.photos/industry/640x360/2" alt="Projet Fer" class="w-full h-64 object-cover">
+                    <img src="https://prod.cdn-medias.jeuneafrique.com/cdn-cgi/image/q=auto,f=auto,metadata=none,width=1215,fit=cover/https://prod.cdn-medias.jeuneafrique.com/medias/2012/12/31/mbalam_cSundance-Resources.jpg" alt="Projet Fer" class="w-full h-64 object-cover">
                     <div class="p-6">
                         <div class="flex justify-between items-center mb-4">
                             <span class="bg-green-100 text-green-800 text-sm font-medium px-3 py-1 rounded-full">Nouveau</span>
@@ -367,17 +919,85 @@
         </div>
     </section>
 
+    <!-- Statistiques Section -->
+    <section id="statistiques" class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center gold-text mb-4" data-aos="fade-up">Statistiques Minières</h2>
+            <p class="text-center text-gray-600 mb-16 max-w-2xl mx-auto" data-aos="fade-up">Données et indicateurs du secteur minier congolais</p>
+            
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div class="text-center" data-aos="fade-up" data-aos-delay="100">
+                    <div class="gold-gradient w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-feather="trending-up" class="text-gray-900 w-10 h-10"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold gold-text mb-2">15.8%</h3>
+                    <p class="text-gray-600">Contribution au PIB national</p>
+                </div>
+                
+                <div class="text-center" data-aos="fade-up" data-aos-delay="200">
+                    <div class="gold-gradient w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-feather="dollar-sign" class="text-gray-900 w-10 h-10"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold gold-text mb-2">$2.3M</h3>
+                    <p class="text-gray-600">Investissements directs <span class="cur-year">2026</span></p>
+                </div>
+                
+                <div class="text-center" data-aos="fade-up" data-aos-delay="300">
+                    <div class="gold-gradient w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-feather="users" class="text-gray-900 w-10 h-10"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold gold-text mb-2">12,450</h3>
+                    <p class="text-gray-600">Emplois directs générés</p>
+                </div>
+                
+                <div class="text-center" data-aos="fade-up" data-aos-delay="400">
+                    <div class="gold-gradient w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-feather="package" class="text-gray-900 w-10 h-10"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold gold-text mb-2">156</h3>
+                    <p class="text-gray-600">Titres miniers actifs</p>
+                </div>
+            </div>
+            
+            <div class="bg-gray-100 rounded-xl p-8" data-aos="fade-up">
+                <h3 class="text-2xl font-bold gold-text mb-6 text-center">Rapports Statistiques Annuels</h3>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-white rounded-lg p-6 text-center">
+                        <i data-feather="bar-chart-2" class="gold-text w-12 h-12 mx-auto mb-4"></i>
+                        <h4 class="font-bold gold-text mb-2">Production <span class="cur-year">2026</span></h4>
+                        <p class="text-gray-600 text-sm mb-4">Chiffres détaillés de production par minerai</p>
+                        <button class="gold-text text-sm font-medium">Télécharger</button>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-6 text-center">
+                        <i data-feather="pie-chart" class="gold-text w-12 h-12 mx-auto mb-4"></i>
+                        <h4 class="font-bold gold-text mb-2">Exportations</h4>
+                        <p class="text-gray-600 text-sm mb-4">Données d'exportation par destination</p>
+                        <button class="gold-text text-sm font-medium">Télécharger</button>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-6 text-center">
+                        <i data-feather="activity" class="gold-text w-12 h-12 mx-auto mb-4"></i>
+                        <h4 class="font-bold gold-text mb-2">Indicateurs <span class="cur-year">2026</span></h4>
+                        <p class="text-gray-600 text-sm mb-4">Tableaux de bord complets</p>
+                        <button class="gold-text text-sm font-medium">Télécharger</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Zones Exploitées Section -->
-    <section id="zones-exploitees" class="py-16 bg-white">
+    <section id="zones-exploitees" class="py-16 light-bg">
         <div class="container mx-auto px-6">
             <h2 class="text-3xl font-bold text-center gold-text mb-4" data-aos="fade-up">Zones Minières Exploitées</h2>
             <p class="text-center text-gray-600 mb-16 max-w-2xl mx-auto" data-aos="fade-up">Cartographie des principales zones d'exploitation minière au Congo-Brazzaville</p>
             
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
                 <!-- Zone 1 -->
-                <div class="bg-gray-50 rounded-xl overflow-hidden shadow-md hover:shadow-lg transition" data-aos="fade-up" data-aos-delay="100">
+                <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition" data-aos="fade-up" data-aos-delay="100">
                     <div class="h-48 bg-amber-800 relative">
-                        <img src="http://static.photos/map/640x360/1" alt="Zone Kouilou" class="w-full h-full object-cover opacity-80">
+                        <img src="https://gifex.com/fr/wp-content/uploads/2372/Carte-du-Kouilou-Republique-du-Congo-300x244.png" alt="Zone Kouilou" class="w-full h-full object-cover opacity-80">
                         <div class="absolute inset-0 flex items-center justify-center">
                             <i data-feather="map-pin" class="text-white w-12 h-12"></i>
                         </div>
@@ -396,9 +1016,9 @@
                 </div>
                 
                 <!-- Zone 2 -->
-                <div class="bg-gray-50 rounded-xl overflow-hidden shadow-md hover:shadow-lg transition" data-aos="fade-up" data-aos-delay="200">
+                <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition" data-aos="fade-up" data-aos-delay="200">
                     <div class="h-48 bg-amber-700 relative">
-                        <img src="http://static.photos/map/640x360/2" alt="Zone Sangha" class="w-full h-full object-cover opacity-80">
+                        <img src="https://tse4.mm.bing.net/th/id/OIP.yLJu0lNPc8QxCeK-HPZ73gHaEx?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Zone Sangha" class="w-full h-full object-cover opacity-80">
                         <div class="absolute inset-0 flex items-center justify-center">
                             <i data-feather="map-pin" class="text-white w-12 h-12"></i>
                         </div>
@@ -417,9 +1037,9 @@
                 </div>
                 
                 <!-- Zone 3 -->
-                <div class="bg-gray-50 rounded-xl overflow-hidden shadow-md hover:shadow-lg transition" data-aos="fade-up" data-aos-delay="300">
+                <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition" data-aos="fade-up" data-aos-delay="300">
                     <div class="h-48 bg-amber-600 relative">
-                        <img src="http://static.photos/map/640x360/3" alt="Zone Niari" class="w-full h-full object-cover opacity-80">
+                        <img src="https://tse2.mm.bing.net/th/id/OIP.HUQwEWjZxD5DtXvOLC-vEgHaJu?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Zone Niari" class="w-full h-full object-cover opacity-80">
                         <div class="absolute inset-0 flex items-center justify-center">
                             <i data-feather="map-pin" class="text-white w-12 h-12"></i>
                         </div>
@@ -441,7 +1061,7 @@
             <div class="bg-gray-100 rounded-xl p-8" data-aos="fade-up">
                 <div class="flex flex-col md:flex-row items-center">
                     <div class="md:w-1/3 mb-6 md:mb-0 flex justify-center">
-                        <img src="http://static.photos/map/640x360/4" alt="Carte des zones minières" class="rounded-lg shadow-md">
+                        <img src="https://tse1.mm.bing.net/th/id/OIP.yVDJcwhMvzvw3pHEZTQO8wAAAA?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Carte des zones minières" class="rounded-lg shadow-md">
                     </div>
                     <div class="md:w-2/3 md:pl-8">
                         <h3 class="text-2xl font-bold gold-text mb-4">Carte Interactive des Zones Minières</h3>
@@ -465,12 +1085,12 @@
     </section>
 
     <!-- Partenaires Section -->
-    <section id="partenaires" class="py-16 light-bg">
+    <section id="partenaires" class="py-16 bg-white">
         <div class="container mx-auto px-6">
             <h2 class="text-3xl font-bold text-center gold-text mb-4" data-aos="fade-up">Nos Partenaires</h2>
             <p class="text-center text-gray-600 mb-16 max-w-2xl mx-auto" data-aos="fade-up">Collaborations stratégiques pour le développement du secteur minier congolais</p>
             
-            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
                 <!-- Partenaire 1 -->
                 <div class="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition flex flex-col items-center" data-aos="fade-up" data-aos-delay="100">
                     <div class="w-24 h-24 bg-amber-100 rounded-full flex items-center justify-center mb-4">
@@ -506,6 +1126,15 @@
                     <h3 class="text-lg font-bold gold-text mb-2 text-center">Université des Mines</h3>
                     <p class="text-gray-600 text-center text-sm">Formation des cadres et recherche appliquée dans le domaine des sciences géologiques.</p>
                 </div>
+
+                <!-- Partenaire 5 -->
+                <div class="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition flex flex-col items-center" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-24 h-24 bg-amber-100 rounded-full flex items-center justify-center mb-4">
+                        <i data-feather="globe" class="gold-text w-10 h-10"></i>
+                    </div>
+                    <h3 class="text-lg font-bold gold-text mb-2 text-center">ITIE</h3>
+                    <p class="text-gray-600 text-center text-sm">Gestion des revenus des industries extractives, expertise technique et l'exploitation minière. </p>
+                </div>
             </div>
             
             <div class="text-center" data-aos="fade-up">
@@ -517,16 +1146,17 @@
     </section>
 
     <!-- Médiathèque Section -->
-    <section id="mediatheque" class="py-16 bg-white">
+    <section id="mediatheque" class="py-16 light-bg">
         <div class="container mx-auto px-6">
             <h2 class="text-3xl font-bold text-center gold-text mb-4" data-aos="fade-up">Médiathèque</h2>
             <p class="text-center text-gray-600 mb-16 max-w-2xl mx-auto" data-aos="fade-up">Ressources documentaires, publications et supports multimédias sur le secteur minier</p>
             
             <div class="grid md:grid-cols-3 gap-8 mb-12">
-                <!-- Document 1 -->
-                <div class="bg-gray-50 rounded-xl overflow-hidden shadow-md hover:shadow-lg transition" data-aos="fade-up" data-aos-delay="100">
-                    <div class="h-48 bg-amber-800 flex items-center justify-center">
+                <!-- Rapport Annuel 2022 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition" data-aos="fade-up" data-aos-delay="100">
+                    <div class="h-48 bg-amber-800 flex items-center justify-center relative">
                         <i data-feather="file-text" class="text-white w-16 h-16"></i>
+                        <span class="absolute top-4 right-4 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">Nouveau</span>
                     </div>
                     <div class="p-6">
                         <h3 class="text-xl font-bold mb-3 gold-text">Rapport Annuel 2022</h3>
@@ -540,9 +1170,26 @@
                     </div>
                 </div>
                 
-                <!-- Document 2 -->
-                <div class="bg-gray-50 rounded-xl overflow-hidden shadow-md hover:shadow-lg transition" data-aos="fade-up" data-aos-delay="200">
+                <!-- Rapports ITIE -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition" data-aos="fade-up" data-aos-delay="200">
                     <div class="h-48 bg-amber-700 flex items-center justify-center">
+                        <i data-feather="award" class="text-white w-16 h-16"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 gold-text">Rapports ITIE</h3>
+                        <p class="text-gray-600 mb-4">Documents de transparence dans la gestion des revenus des industries extractives.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">Multiples PDF</span>
+                            <button class="gold-text font-medium hover:text-amber-700 flex items-center">
+                                Consulter <i data-feather="external-link" class="ml-2 w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Documentaire -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition" data-aos="fade-up" data-aos-delay="300">
+                    <div class="h-48 bg-amber-600 flex items-center justify-center">
                         <i data-feather="film" class="text-white w-16 h-16"></i>
                     </div>
                     <div class="p-6">
@@ -556,21 +1203,37 @@
                         </div>
                     </div>
                 </div>
-                
-                <!-- Document 3 -->
-                <div class="bg-gray-50 rounded-xl overflow-hidden shadow-md hover:shadow-lg transition" data-aos="fade-up" data-aos-delay="300">
-                    <div class="h-48 bg-amber-600 flex items-center justify-center">
-                        <i data-feather="image" class="text-white w-16 h-16"></i>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold mb-3 gold-text">Galerie Photo</h3>
-                        <p class="text-gray-600 mb-4">Collection d'images des sites miniers, infrastructures et activités du secteur.</p>
-                        <div class="flex justify-between items-center">
-                            <span class="text-sm text-gray-500">45 photos</span>
-                            <button class="gold-text font-medium hover:text-amber-700 flex items-center">
-                                Voir <i data-feather="eye" class="ml-2 w-4 h-4"></i>
-                            </button>
+            </div>
+            
+            <!-- Section détaillée Rapports ITIE -->
+            <div class="bg-amber-50 rounded-xl p-8 mb-12" data-aos="fade-up">
+                <h3 class="text-2xl font-bold gold-text mb-6 text-center">Rapports Initiative pour la Transparence dans les Industries Extractives (ITIE)</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-white rounded-lg p-6 text-center">
+                        <div class="bg-amber-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i data-feather="file-text" class="gold-text w-8 h-8"></i>
                         </div>
+                        <h4 class="font-bold gold-text mb-2">Rapport ITIE 2022</h4>
+                        <p class="text-gray-600 text-sm mb-4">Rapport de conciliation complet</p>
+                        <button class="gold-text text-sm font-medium hover:text-amber-700">Télécharger</button>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-6 text-center">
+                        <div class="bg-amber-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i data-feather="bar-chart-2" class="gold-text w-8 h-8"></i>
+                        </div>
+                        <h4 class="font-bold gold-text mb-2">Rapport ITIE 2021</h4>
+                        <p class="text-gray-600 text-sm mb-4">Données et analyses</p>
+                        <button class="gold-text text-sm font-medium hover:text-amber-700">Télécharger</button>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-6 text-center">
+                        <div class="bg-amber-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i data-feather="trending-up" class="gold-text w-8 h-8"></i>
+                        </div>
+                        <h4 class="font-bold gold-text mb-2">Rapport ITIE 2020</h4>
+                        <p class="text-gray-600 text-sm mb-4">Premier rapport de mise en œuvre</p>
+                        <button class="gold-text text-sm font-medium hover:text-amber-700">Télécharger</button>
                     </div>
                 </div>
             </div>
@@ -597,72 +1260,121 @@
         </div>
     </section>
 
-    <!-- Blog Section -->
-    <section id="blog" class="py-16 light-bg">
+    <!-- Séminaires & Conférences Section -->
+    <section id="seminaires" class="py-16 bg-white">
         <div class="container mx-auto px-6">
-            <h2 class="text-3xl font-bold text-center gold-text mb-4" data-aos="fade-up">Actualités & Blog</h2>
-            <p class="text-center text-gray-600 mb-16 max-w-2xl mx-auto" data-aos="fade-up">Restez informés sur les dernières nouvelles du secteur minier congolais</p>
+            <h2 class="text-3xl font-bold text-center gold-text mb-4" data-aos="fade-up">Séminaires & Conférences</h2>
+            <p class="text-center text-gray-600 mb-16 max-w-2xl mx-auto" data-aos="fade-up">Événements professionnels et scientifiques sur le secteur minier</p>
             
-            <div class="grid md:grid-cols-3 gap-8">
-                <!-- Article 1 -->
-                <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition" data-aos="fade-up" data-aos-delay="100">
-                    <img src="http://static.photos/office/640x360/3" alt="Article 1" class="w-full h-48 object-cover">
-                    <div class="p-6">
-                        <div class="flex justify-between items-center mb-3">
-                            <span class="text-sm text-gray-500">15 Juin 2023</span>
-                            <span class="text-sm bg-amber-100 text-amber-800 px-2 py-1 rounded">Réglementation</span>
+            <div class="grid md:grid-cols-2 gap-8 mb-12">
+                <!-- Événement à venir -->
+                <div class="bg-amber-50 rounded-xl p-8" data-aos="fade-right">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-amber-500 text-white p-3 rounded-lg mr-4 text-center">
+                            <div class="text-2xl font-bold">15</div>
+                            <div class="text-sm">NOV</div>
                         </div>
-                        <h3 class="text-xl font-bold mb-3 gold-text">Nouveau Code Minier adopté</h3>
-                        <p class="text-gray-600 mb-4">Le Parlement a adopté le nouveau code minier visant à moderniser le cadre légal du secteur...</p>
-                        <a href="#" class="gold-text font-medium hover:text-amber-700 flex items-center">
-                            Lire l'article <i data-feather="arrow-right" class="ml-2 w-4 h-4"></i>
-                        </a>
+                        <div>
+                            <span class="bg-green-100 text-green-800 text-sm font-medium px-3 py-1 rounded-full">À venir</span>
+                            <div class="text-sm text-gray-600">2024</div>
+                        </div>
                     </div>
+                    <h3 class="text-xl font-bold gold-text mb-3">Conférence Internationale sur les Mines Durables</h3>
+                    <p class="text-gray-600 mb-4">Événement annuel réunissant les acteurs du secteur minier pour discuter des meilleures pratiques en matière d'exploitation minière durable.</p>
+                    <div class="flex items-center text-gray-600 mb-4">
+                        <i data-feather="map-pin" class="w-4 h-4 mr-2"></i>
+                        <span>Hôtel Radisson Blu, Brazzaville</span>
+                    </div>
+                    <button class="gold-gradient text-gray-900 font-bold py-2 px-6 rounded-lg transition hover:opacity-90">
+                        S'inscrire
+                    </button>
                 </div>
                 
-                <!-- Article 2 -->
-                <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition" data-aos="fade-up" data-aos-delay="200">
-                    <img src="http://static.photos/people/640x360/4" alt="Article 2" class="w-full h-48 object-cover">
-                    <div class="p-6">
-                        <div class="flex justify-between items-center mb-3">
-                            <span class="text-sm text-gray-500">2 Juin 2023</span>
-                            <span class="text-sm bg-green-100 text-green-800 px-2 py-1 rounded">Formation</span>
+                <!-- Événement passé -->
+                <div class="bg-gray-50 rounded-xl p-8" data-aos="fade-left">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-gray-400 text-white p-3 rounded-lg mr-4 text-center">
+                            <div class="text-2xl font-bold">28</div>
+                            <div class="text-sm">SEP</div>
                         </div>
-                        <h3 class="text-xl font-bold mb-3 gold-text">Formation des artisans miniers</h3>
-                        <p class="text-gray-600 mb-4">Le ministère lance un programme de formation pour améliorer les pratiques des exploitants artisanaux...</p>
-                        <a href="#" class="gold-text font-medium hover:text-amber-700 flex items-center">
-                            Lire l'article <i data-feather="arrow-right" class="ml-2 w-4 h-4"></i>
-                        </a>
-                    </div>
-                </div>
-                
-                <!-- Article 3 -->
-                <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition" data-aos="fade-up" data-aos-delay="300">
-                    <img src="http://static.photos/technology/640x360/5" alt="Article 3" class="w-full h-48 object-cover">
-                    <div class="p-6">
-                        <div class="flex justify-between items-center mb-3">
-                            <span class="text-sm text-gray-500">20 Mai 2023</span>
-                            <span class="text-sm bg-yellow-100 text-yellow-800 px-2 py-1 rounded">Technologie</span>
+                        <div>
+                            <span class="bg-gray-200 text-gray-700 text-sm font-medium px-3 py-1 rounded-full">Terminé</span>
+                            <div class="text-sm text-gray-600"><span class="cur-year">2026</span></div>
                         </div>
-                        <h3 class="text-xl font-bold mb-3 gold-text">Digitalisation des titres miniers</h3>
-                        <p class="text-gray-600 mb-4">Mise en place d'un système numérique pour la gestion et le suivi des titres miniers...</p>
-                        <a href="#" class="gold-text font-medium hover:text-amber-700 flex items-center">
-                            Lire l'article <i data-feather="arrow-right" class="ml-2 w-4 h-4"></i>
-                        </a>
                     </div>
+                    <h3 class="text-xl font-bold gold-text mb-3">Séminaire sur la Digitalisation des Titres Miniers</h3>
+                    <p class="text-gray-600 mb-4">Présentation du nouveau système numérique de gestion des titres miniers et formation des utilisateurs.</p>
+                    <div class="flex items-center text-gray-600 mb-4">
+                        <i data-feather="map-pin" class="w-4 h-4 mr-2"></i>
+                        <span>Ministère des Industries Minières, Brazzaville</span>
+                    </div>
+                    <button class="border-2 border-amber-500 gold-text hover:gold-gradient hover:text-gray-900 font-bold py-2 px-6 rounded-lg transition">
+                        Voir les présentations
+                    </button>
                 </div>
             </div>
             
-            <div class="mt-12 text-center" data-aos="fade-up">
-                <button class="border-2 border-amber-500 gold-text hover:gold-gradient hover:text-gray-900 font-bold py-3 px-8 rounded-lg transition">
-                    Voir toutes les actualités
-                </button>
+            <!-- Liste des événements -->
+            <div class="bg-gray-100 rounded-xl p-8" data-aos="fade-up">
+                <h3 class="text-2xl font-bold gold-text mb-6">Calendrier des Événements</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="border-b-2 border-amber-500">
+                                <th class="text-left py-3 font-bold gold-text">Date</th>
+                                <th class="text-left py-3 font-bold gold-text">Événement</th>
+                                <th class="text-left py-3 font-bold gold-text">Lieu</th>
+                                <th class="text-left py-3 font-bold gold-text">Statut</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-gray-200">
+                                <td class="py-4">15 Nov 2024</td>
+                                <td class="py-4 font-medium">Conférence Internationale sur les Mines Durables</td>
+                                <td class="py-4">Brazzaville</td>
+                                <td class="py-4"><span class="bg-green-100 text-green-800 text-sm font-medium px-3 py-1 rounded-full">Inscriptions ouvertes</span></td>
+                            </tr>
+                            <tr class="border-b border-gray-200">
+                                <td class="py-4">10 Déc 2024</td>
+                                <td class="py-4 font-medium">Atelier sur le Processus de Kimberley</td>
+                                <td class="py-4">Brazzaville</td>
+                                <td class="py-4"><span class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">Bientôt</span></td>
+                            </tr>
+                            <tr class="border-b border-gray-200">
+                                <td class="py-4">28 Sep <span class="cur-year">2026</span></td>
+                                <td class="py-4 font-medium">Séminaire Digitalisation des Titres Miniers</td>
+                                <td class="py-4">Brazzaville</td>
+                                <td class="py-4"><span class="bg-gray-200 text-gray-700 text-sm font-medium px-3 py-1 rounded-full">Terminé</span></td>
+                            </tr>
+                            <tr class="border-b border-gray-200">
+                                <td class="py-4">15 Juin <span class="cur-year">2026</span></td>
+                                <td class="py-4 font-medium">Forum des Investisseurs Miniers</td>
+                                <td class="py-4">Pointe-Noire</td>
+                                <td class="py-4"><span class="bg-gray-200 text-gray-700 text-sm font-medium px-3 py-1 rounded-full">Terminé</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </section>
 
+    <!-- Blog Section -->
+    <section id="blog" class="py-16 light-bg">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center gold-text mb-4" data-aos="fade-up">Actualités &amp; Blog</h2>
+            <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto" data-aos="fade-up">Restez informés sur les dernières nouvelles du secteur minier congolais</p>
+            <div class="news-video" data-aos="fade-up">
+                <div class="news-video-frame"><iframe src="https://www.youtube.com/embed/SLC5-vQ4E5o?si=HkwY-EECSkeqcqtW" title="Activités récentes du Ministre" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+                <div class="news-video-txt"><span class="pc-cat">En vidéo</span><h3>L’actualité en vidéo</h3><p>Retrouvez en images les dernières activités et déplacements du ministre.</p><a href="presse.html" class="pc-more">Toutes les actualités →</a></div>
+            </div>
+            <div class="pc-grid mt-10"><article class="pc" data-cat="Institution"><a class="pc-thumb" href="article-passation-de-service.html" tabindex="-1" aria-hidden="true"><img src="images/urbain-opo.jpg" alt="" loading="lazy" style="object-position:32% 10%"></a><div class="pc-body"><div class="pc-meta"><time>27 avril 2026</time><span class="pc-cat">Institution</span></div><h3><a href="article-passation-de-service.html">Passation de service : Urbain Fiacre OPO prend la tête du ministère</a></h3><p>Nommé par décret le 24 avril, l’ancien directeur général des Mines succède à Pierre Oba et promet de poursuivre l’action engagée avec une nouvelle touche.</p><a class="pc-more" href="article-passation-de-service.html">Lire l’article →</a></div></article><article class="pc" data-cat="International"><a class="pc-thumb" href="https://fr.allafrica.com/stories/202607090576.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="pc-ic"><i data-feather="globe"></i></span></a><div class="pc-body"><div class="pc-meta"><time>Juillet 2026</time><span class="pc-cat">International</span></div><h3><a href="https://fr.allafrica.com/stories/202607090576.html" target="_blank" rel="noopener">Mining on Top Africa : le Congo présente son potentiel minier à Paris</a></h3><p>À la table ronde sur la souveraineté minérale, le ministre a mis en avant les phosphates, le fer et la potasse, et la nécessité de nouvelles infrastructures.</p><a class="pc-more" href="https://fr.allafrica.com/stories/202607090576.html" target="_blank" rel="noopener">Lire la source ↗</a></div></article><article class="pc" data-cat="Terrain"><a class="pc-thumb" href="https://fr.allafrica.com/stories/202611030390.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="pc-ic"><i data-feather="map-pin"></i></span></a><div class="pc-body"><div class="pc-meta"><time>Novembre 2026</time><span class="pc-cat">Terrain</span></div><h3><a href="https://fr.allafrica.com/stories/202611030390.html" target="_blank" rel="noopener">Dans la Bouenza, le ministre rappelle la loi minière à une société sans permis</a></h3><p>Lors d’une visite de terrain, il recadre le responsable d’une société qui exploitait le périmètre de Soremi sans autorisation et insiste sur la fermeté de l’État.</p><a class="pc-more" href="https://fr.allafrica.com/stories/202611030390.html" target="_blank" rel="noopener">Lire la source ↗</a></div></article></div>
+            <div class="mt-12 text-center" data-aos="fade-up"><a href="presse.html" class="inline-block border-2 border-amber-500 gold-text hover:gold-gradient hover:text-gray-900 font-bold py-3 px-8 rounded-lg transition">Voir toutes les actualités</a></div>
+        </div>
+    </section>
+
     <!-- FAQ Section -->
-    <section class="py-16 light-bg">
+    <section class="py-16 bg-white">
         <div class="container mx-auto px-6">
             <h2 class="text-3xl font-bold text-center gold-text mb-16" data-aos="fade-up">Questions Fréquentes</h2>
             
@@ -766,8 +1478,7 @@
                                 </div>
                                 <div>
                                     <h4 class="font-bold mb-1">Adresse</h4>
-                                    <p class="text-amber-200">Ministère des Industries Minières et de la Géologie<br>
-                                    Avenue des Armées, Brazzaville<br>
+                                    <p class="text-amber-200">Immeuble AGC, 64 Boulevard Dénis SASSOU N'GUESSO Centre Ville, BP 110 Brazzaville
                                     République du Congo</p>
                                 </div>
                             </div>
@@ -778,8 +1489,7 @@
                                 </div>
                                 <div>
                                     <h4 class="font-bold mb-1">Téléphone</h4>
-                                    <p class="text-amber-200">+242 06 937 48 76<br>
-                                    <!-- +242 06 666 6666</p> -->
+                                    <p class="text-amber-200">+242 06 937 48 76</p>
                                 </div>
                             </div>
                             
@@ -789,8 +1499,8 @@
                                 </div>
                                 <div>
                                     <h4 class="font-bold mb-1">Email</h4>
-                                    <p class="text-amber-200">contact@mines-congo.cg<br>
-                                    info@mines-congo.cg</p>
+                                    <p class="text-amber-200">contact@mines-geologie.gouv.cg<br>
+                                    </p>
                                 </div>
                             </div>
                             
@@ -800,8 +1510,8 @@
                                 </div>
                                 <div>
                                     <h4 class="font-bold mb-1">Heures d'ouverture</h4>
-                                    <p class="text-amber-200">Lundi à Vendredi: 7h30 - 15h30<br>
-                                    Samedi: 8h00 - 12h00</p>
+                                    <p class="text-amber-200">Lundi à Vendredi: 8h00 - 15h00</p>
+                                   
                                 </div>
                             </div>
                         </div>
@@ -834,7 +1544,7 @@
         <div class="container mx-auto px-6">
             <div class="grid md:grid-cols-4 gap-8">
                 <div>
-                    <img src="http://static.photos/black/200x200/10" alt="Logo Ministère" class="h-12 mb-4">
+                    <img src="images/Coat_of_arms_of_the_Republic_of_the_Congo.svg" alt="Logo Ministère" class="h-12 mb-4">
                     <p class="text-amber-300">Promouvoir une exploitation minière responsable et durable au service du développement économique du Congo-Brazzaville.</p>
                 </div>
                 
@@ -842,14 +1552,14 @@
                     <h4 class="text-lg font-bold mb-4">Liens rapides</h4>
                     <ul class="space-y-2">
                         <li><a href="#accueil" class="text-amber-300 hover:text-white transition">Accueil</a></li>
-                        <li><a href="#apropos" class="text-amber-300 hover:text-white transition">À propos</a></li>
+                        <li><a href="historique.html" class="text-amber-300 hover:text-white transition" data-i18n="history">Historique</a></li>
+                        <li><a href="biographie-urbain-fiacre-opo.html" class="text-amber-300 hover:text-white transition" data-i18n="minister">Le ministre</a></li>
+                        <li><a href="le-ministere.html" class="text-amber-300 hover:text-white transition" data-i18n="ministry">Le ministère</a></li>
                         <li><a href="#services" class="text-amber-300 hover:text-white transition">Services</a></li>
-                        <li><a href="#projets" class="text-amber-300 hover:text-white transition">Projets</a></li>
-                        <li><a href="#zones-exploitees" class="text-amber-300 hover:text-white transition">Zones Exploitées</a></li>
-                        <li><a href="#partenaires" class="text-amber-300 hover:text-white transition">Partenaires</a></li>
-                        <li><a href="#mediatheque" class="text-amber-300 hover:text-white transition">Médiathèque</a></li>
-                        <li><a href="#blog" class="text-amber-300 hover:text-white transition">Actualités</a></li>
-                        <li><a href="#contact" class="text-amber-300 hover:text-white transition">Contact</a></li>
+                        <li><a href="#kimberley" class="text-amber-300 hover:text-white transition">Processus Kimberley</a></li>
+                        <li><a href="#digitalisation" class="text-amber-300 hover:text-white transition">Digitalisation</a></li>
+                        <li><a href="#projets" class="text-amber-300 hover:text-white transition">Projets en cours</a></li>
+                        <li><a href="#statistiques" class="text-amber-300 hover:text-white transition">Statistiques</a></li>
                     </ul>
                 </div>
                 
@@ -857,10 +1567,11 @@
                     <h4 class="text-lg font-bold mb-4">Documents</h4>
                     <ul class="space-y-2">
                         <li><a href="#" class="text-amber-300 hover:text-white transition">Code Minier</a></li>
-                        <li><a href="#" class="text-amber-300 hover:text-white transition">Rapports annuels</a></li>
+                        <li><a href="#mediatheque" class="text-amber-300 hover:text-white transition">Rapport Annuel 2022</a></li>
+                        <li><a href="#mediatheque" class="text-amber-300 hover:text-white transition">Rapports ITIE</a></li>
                         <li><a href="#" class="text-amber-300 hover:text-white transition">Guides des procédures</a></li>
                         <li><a href="#" class="text-amber-300 hover:text-white transition">Publications</a></li>
-                        <li><a href="#" class="text-amber-300 hover:text-white transition">Statistiques minières</a></li>
+                        <li><a href="#statistiques" class="text-amber-300 hover:text-white transition">Statistiques minières</a></li>
                     </ul>
                 </div>
                 
@@ -877,7 +1588,7 @@
             </div>
             
             <div class="border-t border-amber-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
-                <p class="text-amber-400">© 2023 Ministère des Industries Minières et de la Géologie - Tous droits réservés</p>
+                <p class="text-amber-400">© <span class="cur-year">2026</span> Ministère des Industries Minières et de la Géologie - Tous droits réservés</p>
                 <div class="flex space-x-6 mt-4 md:mt-0">
                     <a href="#" class="text-amber-400 hover:text-white transition">Mentions légales</a>
                     <a href="#" class="text-amber-400 hover:text-white transition">Politique de confidentialité</a>
@@ -1012,19 +1723,32 @@
             });
         });
 
-        // Vanta.js Globe background
-        VANTA.GLOBE({
-            el: "#vanta-globe",
-            mouseControls: true,
-            touchControls: true,
-            gyroControls: false,
-            minHeight: 200.00,
-            minWidth: 200.00,
-            scale: 1.00,
-            scaleMobile: 1.00,
-            color: 0xd4af37,
-            backgroundColor: 0x2c2416,
-            size: 1.00
+        // Carrousel Header
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+        const indicators = document.querySelectorAll('.carousel-indicator');
+
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.add('hidden'));
+            indicators.forEach(indicator => indicator.classList.remove('bg-opacity-100'));
+            
+            slides[n].classList.remove('hidden');
+            indicators[n].classList.add('bg-opacity-100');
+            currentSlide = n;
+        }
+
+        function nextSlide() {
+            let next = currentSlide + 1;
+            if (next >= slides.length) next = 0;
+            showSlide(next);
+        }
+
+        // Auto-advance carousel
+        setInterval(nextSlide, 5000);
+
+        // Indicator clicks
+        indicators.forEach((indicator, index) => {
+            indicator.addEventListener('click', () => showSlide(index));
         });
 
         // Form modal functions
@@ -1080,6 +1804,238 @@
             closeModal();
             this.reset();
         });
+
+        // Gestion des téléchargements de documents
+        document.querySelectorAll('button').forEach(button => {
+            if (button.textContent.includes('Télécharger') || button.textContent.includes('Download')) {
+                button.addEventListener('click', function(e) {
+                    if (!this.getAttribute('href')) {
+                        e.preventDefault();
+                        // Simuler un téléchargement
+                        const fileName = this.closest('.bg-white, .bg-gray-50').querySelector('h3, h4').textContent;
+                        alert(`Téléchargement simulé: ${fileName}\n\nEn production, ce bouton téléchargera le document réel.`);
+                    }
+                });
+            }
+        });
+
+        // Gestion des menus déroulants mobiles
+document.querySelectorAll('.mobile-dropdown-toggle').forEach(button => {
+    button.addEventListener('click', function() {
+        const content = this.nextElementSibling;
+        const icon = this.querySelector('i');
+        
+            // Fermer tous les autres dropdowns
+            document.querySelectorAll('.mobile-dropdown-content').forEach(otherContent => {
+                if (otherContent !== content && !otherContent.classList.contains('hidden')) {
+                    otherContent.classList.add('hidden');
+                    const otherIcon = otherContent.previousElementSibling.querySelector('i');
+                    otherIcon.style.transform = 'rotate(0deg)';
+                }
+            });
+            
+            // Basculer le dropdown actuel
+            content.classList.toggle('hidden');
+            
+            if (content.classList.contains('hidden')) {
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                icon.style.transform = 'rotate(180deg)';
+            }
+        });
+    });
+
+    // Fermer les dropdowns mobiles quand on clique ailleurs
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.mobile-dropdown')) {
+            document.querySelectorAll('.mobile-dropdown-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            document.querySelectorAll('.mobile-dropdown-toggle i').forEach(icon => {
+                icon.style.transform = 'rotate(0deg)';
+            });
+        }
+    });
+
+        // Animation des statistiques
+        function animateCounter(element, target, duration = 2000) {
+            let start = 0;
+            const increment = target / (duration / 16);
+            const timer = setInterval(() => {
+                start += increment;
+                if (start >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(start);
+                }
+            }, 16);
+        }
+
+        // Démarrer l'animation des compteurs quand la section devient visible
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counters = entry.target.querySelectorAll('.text-3xl.font-bold');
+                    counters.forEach(counter => {
+                        const target = parseInt(counter.textContent);
+                        if (!isNaN(target)) {
+                            animateCounter(counter, target);
+                        }
+                    });
+                }
+            });
+        });
+
+        // Observer la section statistiques
+        const statsSection = document.querySelector('#statistiques');
+        if (statsSection) {
+            observer.observe(statsSection);
+        }
+
+        // Slider functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        const slider = document.querySelector('.slider');
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.slider-dot');
+        const prevBtn = document.querySelector('.slider-arrow.prev');
+        const nextBtn = document.querySelector('.slider-arrow.next');
+        
+        let currentSlide = 0;
+        const totalSlides = slides.length;
+        let slideInterval;
+        
+        // Function to update slider position
+        function updateSlider() {
+            slider.style.transform = `translateX(-${currentSlide * 100}%)`;
+            
+            // Update dots
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+        
+        // Next slide function
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateSlider();
+        }
+        
+        // Previous slide function
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateSlider();
+        }
+        
+        // Go to specific slide
+        function goToSlide(slideIndex) {
+            currentSlide = slideIndex;
+            updateSlider();
+        }
+        
+        // Start automatic sliding
+        function startAutoSlide() {
+            slideInterval = setInterval(nextSlide, 5000); // Change slide every 5 seconds
+        }
+        
+        // Stop automatic sliding
+        function stopAutoSlide() {
+            clearInterval(slideInterval);
+        }
+        
+        // Event listeners
+        nextBtn.addEventListener('click', function() {
+            stopAutoSlide();
+            nextSlide();
+            startAutoSlide();
+        });
+        
+        prevBtn.addEventListener('click', function() {
+            stopAutoSlide();
+            prevSlide();
+            startAutoSlide();
+        });
+        
+        // Dot navigation
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', function() {
+                stopAutoSlide();
+                goToSlide(index);
+                startAutoSlide();
+            });
+        });
+        
+        // Pause auto-slide on hover
+        const sliderContainer = document.querySelector('.slider-container');
+        sliderContainer.addEventListener('mouseenter', stopAutoSlide);
+        sliderContainer.addEventListener('mouseleave', startAutoSlide);
+        
+        // Touch events for mobile
+        let startX = 0;
+        let endX = 0;
+        
+        sliderContainer.addEventListener('touchstart', function(e) {
+            startX = e.touches[0].clientX;
+            stopAutoSlide();
+        });
+        
+        sliderContainer.addEventListener('touchend', function(e) {
+            endX = e.changedTouches[0].clientX;
+            handleSwipe();
+            startAutoSlide();
+        });
+        
+        function handleSwipe() {
+            const diff = startX - endX;
+            const swipeThreshold = 50;
+            
+            if (Math.abs(diff) > swipeThreshold) {
+                if (diff > 0) {
+                    // Swipe left - next slide
+                    nextSlide();
+                } else {
+                    // Swipe right - previous slide
+                    prevSlide();
+                }
+            }
+        }
+        
+        // Initialize slider and start auto-slide
+        updateSlider();
+        startAutoSlide();
+        
+        // Read more functionality
+        const readMoreBtn = document.getElementById('read-more-btn');
+        const moreContent = document.getElementById('more-content');
+        const chevronIcon = readMoreBtn.querySelector('i');
+        
+        readMoreBtn.addEventListener('click', function() {
+            const isHidden = moreContent.classList.contains('hidden');
+            
+            if (isHidden) {
+                // Show more content
+                moreContent.classList.remove('hidden');
+                moreContent.classList.add('show');
+                readMoreBtn.innerHTML = 'Lire moins <i data-feather="chevron-up" class="ml-1 w-4 h-4"></i>';
+                readMoreBtn.classList.add('rotated');
+            } else {
+                // Hide content
+                moreContent.classList.remove('show');
+                setTimeout(() => {
+                    moreContent.classList.add('hidden');
+                }, 300);
+                readMoreBtn.innerHTML = 'Lire la suite <i data-feather="chevron-down" class="ml-1 w-4 h-4"></i>';
+                readMoreBtn.classList.remove('rotated');
+            }
+            
+            // Reinitialize feather icons
+            feather.replace();
+        });
+        
+        // Reinitialize feather icons for arrows
+        feather.replace();
+    });
     </script>
+<script src="articles.js"></script><script src="ticker.js"></script><script src="site.js"></script>
 </body>
 </html>
