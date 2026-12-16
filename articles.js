@@ -1,5 +1,15 @@
 window.ARTICLES=[
  {
+  "id": "mboukoumassi-visite",
+  "d": "Décembre 2026",
+  "cat": "Terrain",
+  "ic": "anchor",
+  "t": "Mboukoumassi : le vice-Premier ministre visite le complexe potassique de Luyuan des Mines Congo",
+  "x": "Port minéralier, puits, usine de granulation : la visite fait le point sur un chantier dont la pleine capacité est annoncée pour juillet 2027.",
+  "u": "article-mboukoumassi-visite.html",
+  "ext": 0
+ },
+ {
   "id": "bouenza",
   "d": "Novembre 2026",
   "cat": "Terrain",
