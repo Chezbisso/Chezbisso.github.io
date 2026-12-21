@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DGM - Ministère des Industries Minières et de la Géologie</title>
+<script src="https://cdn.tailwindcss.com"></script><script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+<link rel="stylesheet" href="site.css"><style>body{font-family:'Montserrat',system-ui,sans-serif;background:#faf8f2;color:#2c2416}</style></head>
+<body>
+<header class="fixed top-0 inset-x-0 z-40 bg-white shadow-md"><div class="mn-wrap flex items-center justify-between gap-3 py-3">
+<a href="index.html#directions" class="flex items-center min-w-0 gap-3 font-semibold"><img src="images/Coat_of_arms_of_the_Republic_of_the_Congo.svg" alt="Armoiries" class="h-10 shrink-0"><span class="truncate" data-i18n="back">Retour au site</span></a>
+<div class="flex gap-1 shrink-0 text-sm"><button data-lang="fr" class="px-2 py-1 rounded">FR</button><button data-lang="en" class="px-2 py-1 rounded">EN</button><button data-lang="zh" class="px-2 py-1 rounded">中文</button></div></div>
+</header><main class="pt-16">
+<section class="bio-hero"><div class="mn-wrap bio-hero-grid"><img src="images/dgm.jpg" alt="Photo de M. Timothée MIYOUNA" class="bio-photo" style="object-position:center 25%" width="320" height="400">
+<div><p class="bio-eyebrow" data-i18n="dg_eye">Direction générale</p><h1>Direction générale des Mines (DGM)</h1><p class="bio-role">Encadre l’exploitation minière : mines, carrières, petite mine, artisanat minier, contrôle technique et certification.</p><p class="bio-chip"><span data-i18n="dg_dir">Directeur général</span> : M. <span translate="no" class="notranslate">Timothée MIYOUNA</span></p></div></div></section>
+<section class="mn-sec"><div class="mn-wrap"><h2 class="text-3xl font-bold mb-6" data-i18n="dg_word">Mot de bienvenue</h2>
+<!-- TEXTE PROVISOIRE : à remplacer par le message du Directeur général -->
+<blockquote class="dgp-word"><p>Bienvenue sur la page de la Direction générale des Mines. Au cœur de l’administration minière, la DGM contribue à la formulation, à la mise en œuvre et au suivi de la politique minière, et veille à l’application du code minier par tous les opérateurs.</p><p>Elle instruit les demandes d’autorisation d’exploitation, suit les activités des sociétés et des artisans miniers, et contrôle le respect des cahiers des charges et des obligations environnementales. Cette page vous présente nos services et vous permet de déposer vos demandes en ligne.</p><footer>Direction générale des Mines</footer></blockquote></div></section>
+<section class="mn-sec bg-white" style="padding:3rem 0"><div class="mn-wrap"><h2 class="text-3xl font-bold mb-6" data-i18n="dg_missions">Missions</h2><div class="dgp-grid"><div class="dgp-m"><span><i data-feather="file-text"></i></span><h3>Instruire les demandes</h3><p>Elle examine les demandes d’autorisation d’exploitation (petite mine, carrière, exploitation artisanale ou industrielle) et propose leur attribution au ministre.</p></div><div class="dgp-m"><span><i data-feather="bar-chart-2"></i></span><h3>Suivre la production</h3><p>Les titulaires lui transmettent chaque trimestre leurs rapports d’activité et de production, sur la base desquels elle liquide les redevances dues à l’État.</p></div><div class="dgp-m"><span><i data-feather="shield"></i></span><h3>Contrôler les sites</h3><p>Ses agents effectuent la surveillance administrative des sites d’exploitation, avec des contrôles semestriels et la vérification du registre-journal des quantités extraites.</p></div><div class="dgp-m"><span><i data-feather="leaf"></i></span><h3>Veiller à l’environnement</h3><p>Elle examine les études d’impact environnemental et social et suit les cahiers des charges communautaires et particuliers.</p></div></div></div></section>
+<section id="services" class="py-16 bg-white"><div class="container mx-auto px-6"><h2 class="text-3xl font-bold text-center gold-text mb-4">Services et Autorisations Minières</h2><p class="text-center text-gray-600 mb-16 max-w-2xl mx-auto">Démarches simplifiées pour l’obtention des titres et autorisations minières</p><div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8"><!-- Service Card 1 -->
+                <div class="bg-gray-50 rounded-xl overflow-hidden shadow-md hover:shadow-lg transition">
+                    <div class="h-48 bg-amber-800 flex items-center justify-center">
+                        <i data-feather="tool" class="text-white w-16 h-16"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 gold-text">Exploitation Artisanale</h3>
+                        <p class="text-gray-600 mb-4">Autorisation pour les artisans miniers individuels et les coopératives.</p>
+                        <button onclick="openModal('artisanale')" class="gold-text font-medium hover:text-amber-700 flex items-center">
+                            Faire une demande <i data-feather="arrow-right" class="ml-2 w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Service Card 2 -->
+                <div class="bg-gray-50 rounded-xl overflow-hidden shadow-md hover:shadow-lg transition">
+                    <div class="h-48 bg-amber-700 flex items-center justify-center">
+                        <i data-feather="layers" class="text-white w-16 h-16"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 gold-text">Autorisation de Carrière</h3>
+                        <p class="text-gray-600 mb-4">Pour l'exploitation des matériaux de construction et substances utiles.</p>
+                        <button onclick="openModal('carriere')" class="gold-text font-medium hover:text-amber-700 flex items-center">
+                            Faire une demande <i data-feather="arrow-right" class="ml-2 w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Service Card 3 -->
+                <div class="bg-gray-50 rounded-xl overflow-hidden shadow-md hover:shadow-lg transition">
+                    <div class="h-48 bg-amber-600 flex items-center justify-center">
+                        <i data-feather="search" class="text-white w-16 h-16"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 gold-text">Permis de Recherche</h3>
+                        <p class="text-gray-600 mb-4">Pour la prospection et la recherche de substances minières.</p>
+                        <button onclick="openModal('recherche')" class="gold-text font-medium hover:text-amber-700 flex items-center">
+                            Faire une demande <i data-feather="arrow-right" class="ml-2 w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Service Card 4 -->
+                <div class="bg-gray-50 rounded-xl overflow-hidden shadow-md hover:shadow-lg transition">
+                    <div class="h-48 bg-amber-500 flex items-center justify-center">
+                        <i data-feather="compass" class="text-white w-16 h-16"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 gold-text">Petite Mine</h3>
+                        <p class="text-gray-600 mb-4">Permis d'exploitation pour les petites opérations minières.</p>
+                        <button onclick="openModal('petite-mine')" class="gold-text font-medium hover:text-amber-700 flex items-center">
+                            Faire une demande <i data-feather="arrow-right" class="ml-2 w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Service Card 5 -->
+                <div class="bg-gray-50 rounded-xl overflow-hidden shadow-md hover:shadow-lg transition">
+                    <div class="h-48 bg-amber-400 flex items-center justify-center">
+                        <i data-feather="activity" class="text-white w-16 h-16"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 gold-text">Exploitation Industrielle</h3>
+                        <p class="text-gray-600 mb-4">Permis pour les grandes opérations minières industrielles.</p>
+                        <button onclick="openModal('industrielle')" class="gold-text font-medium hover:text-amber-700 flex items-center">
+                            Faire une demande <i data-feather="arrow-right" class="ml-2 w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Service Card 6 -->
+                <div class="bg-gray-50 rounded-xl overflow-hidden shadow-md hover:shadow-lg transition">
+                    <div class="h-48 bg-amber-300 flex items-center justify-center">
+                        <i data-feather="star" class="text-white w-16 h-16"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 gold-text">Autorisation Spéciale</h3>
+                        <p class="text-gray-600 mb-4">Pour les cas particuliers et projets spéciaux.</p>
+                        <button onclick="openModal('speciale')" class="gold-text font-medium hover:text-amber-700 flex items-center">
+                            Faire une demande <i data-feather="arrow-right" class="ml-2 w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div></div></div></section>
+<section class="mn-sec"><div class="mn-wrap"><h2 class="text-3xl font-bold mb-6" data-i18n="dg_units">Directions rattachées</h2><ul class="dgp-units"><li><i data-feather="chevron-right"></i>Direction des mines et des carrières</li><li><i data-feather="chevron-right"></i>Direction de la petite mine et de l’artisanat minier</li><li><i data-feather="chevron-right"></i>Direction du contrôle technique et de la certification</li><li><i data-feather="chevron-right"></i>Direction des affaires administratives et financières</li></ul></div></section>
+</main><footer class="darker-bg text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <img src="images/Coat_of_arms_of_the_Republic_of_the_Congo.svg" alt="Logo Ministère" class="h-12 mb-4">
+                    <p class="text-amber-300">Promouvoir une exploitation minière responsable et durable au service du développement économique du Congo-Brazzaville.</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Liens rapides</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-amber-300 hover:text-white transition">Accueil</a></li>
+                        <li><a href="historique.html" class="text-amber-300 hover:text-white transition" data-i18n="history">Historique</a></li>
+                        <li><a href="biographie-urbain-fiacre-opo.html" class="text-amber-300 hover:text-white transition" data-i18n="minister">Le ministre</a></li>
+                        <li><a href="le-ministere.html" class="text-amber-300 hover:text-white transition" data-i18n="ministry">Le ministère</a></li>
+                        <li><a href="dgm.html#services" class="text-amber-300 hover:text-white transition">Services</a></li>
+                        <li><a href="index.html#kimberley" class="text-amber-300 hover:text-white transition">Processus Kimberley</a></li>
+                        <li><a href="index.html#digitalisation" class="text-amber-300 hover:text-white transition">Digitalisation</a></li>
+                        <li><a href="index.html#projets" class="text-amber-300 hover:text-white transition">Projets en cours</a></li>
+                        <li><a href="index.html#statistiques" class="text-amber-300 hover:text-white transition">Statistiques</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Documents</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-amber-300 hover:text-white transition">Code Minier</a></li>
+                        <li><a href="index.html#mediatheque" class="text-amber-300 hover:text-white transition">Rapport Annuel 2022</a></li>
+                        <li><a href="index.html#mediatheque" class="text-amber-300 hover:text-white transition">Rapports ITIE</a></li>
+                        <li><a href="#" class="text-amber-300 hover:text-white transition">Guides des procédures</a></li>
+                        <li><a href="#" class="text-amber-300 hover:text-white transition">Publications</a></li>
+                        <li><a href="index.html#statistiques" class="text-amber-300 hover:text-white transition">Statistiques minières</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Newsletter</h4>
+                    <p class="text-amber-300 mb-4">Abonnez-vous pour recevoir nos dernières actualités et informations.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Votre email" class="px-4 py-2 rounded-l-lg text-gray-900 focus:outline-none w-full">
+                        <button class="gold-gradient text-gray-900 font-bold px-4 py-2 rounded-r-lg transition hover:opacity-90">
+                            <i data-feather="send" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-amber-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-amber-400">© <span class="cur-year">2026</span> Ministère des Industries Minières et de la Géologie - Tous droits réservés</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="text-amber-400 hover:text-white transition">Mentions légales</a>
+                    <a href="#" class="text-amber-400 hover:text-white transition">Politique de confidentialité</a>
+                    <a href="#" class="text-amber-400 hover:text-white transition">Plan du site</a>
+                </div>
+            </div>
+        </div>
+    </footer><script src="site.js"></script><script src="photos.js"></script><script src="dgforms.js"></script><script>feather.replace()</script></body></html>
