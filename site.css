@@ -263,3 +263,9 @@ a.dg-link:hover .dg-more{text-decoration:underline}
 .ig-card h3{font-size:1.1rem;font-weight:800;line-height:1.35;margin-bottom:.5rem}.ig-card p{font-size:.92rem;line-height:1.6;color:#4a3f2a}
 .ig-card ul{list-style:none;margin:1rem 0 0;padding:.9rem 0 0;border-top:1px solid #f0e8cf;display:grid;gap:.45rem}
 .ig-card li{display:flex;gap:.5rem;align-items:flex-start;font-size:.88rem;font-weight:600}.ig-card li svg{flex:none;width:1rem;height:1rem;margin-top:.15rem;color:#b8941f}
+/* Page « Le ministère » : 5 fiches par ligne, comme les directions de l'accueil */
+@media (min-width:760px) and (max-width:1099px){.dg-grid>.dg-card{flex:0 0 calc((100% - 2*1.25rem)/3);max-width:none;min-width:0}}
+@media (min-width:1100px){
+ body.mn-wide-page .mn-wrap{max-width:82rem}
+ .dg-grid>.dg-card{flex:0 0 calc((100% - 4*1.25rem)/5);max-width:none;min-width:0}
+}
