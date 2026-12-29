@@ -220,7 +220,7 @@
         }
     }
     </style>.
-<link rel="stylesheet" href="site.css?v=20261228">
+<link rel="stylesheet" href="site.css?v=20261229">
 </head>
 <body class="bg-gray-50">
 
@@ -317,6 +317,12 @@
                                 <span>Médiathèque</span>
                             </div>
                         </a>
+                        <a href="#telechargements" class="block px-4 py-3 text-gray-800 hover:bg-amber-50 hover:gold-text border-b border-gray-100">
+                            <div class="flex items-center">
+                                <i data-feather="download" class="w-4 h-4 mr-3 gold-text"></i>
+                                <span data-i18n="dl">Téléchargements</span>
+                            </div>
+                        </a>
                         <a href="#seminaires" class="block px-4 py-3 text-gray-800 hover:bg-amber-50 hover:gold-text border-b border-gray-100">
                             <div class="flex items-center">
                                 <i data-feather="calendar" class="w-4 h-4 mr-3 gold-text"></i>
@@ -403,6 +409,7 @@
                 </button>
                 <div class="mobile-dropdown-content hidden pl-4 mt-2 space-y-2">
                     <a href="#mediatheque" class="block text-gray-600 hover:gold-text py-1">Médiathèque</a>
+                    <a href="#telechargements" class="block text-gray-600 hover:gold-text py-1" data-i18n="dl">Téléchargements</a>
                     <a href="#seminaires" class="block text-gray-600 hover:gold-text py-1">Événements</a>
                     <a href="#blog" class="block text-gray-600 hover:gold-text py-1">Actualités et Blog</a>
                 </div>
@@ -1369,6 +1376,15 @@
                     <a id="dl-btn" aria-disabled="true" class="inline-block gold-gradient text-gray-900 font-bold py-3 px-8 rounded-lg transition hover:opacity-90">Télécharger le document</a>
                     <p id="dl-hint" class="text-sm text-gray-500 mt-3"></p>
                 </div>
+
+                <div id="dl-share" class="hidden mt-6 p-4 rounded-lg bg-gray-50 border border-gray-200">
+                    <label for="dl-share-url" class="block text-xs font-bold uppercase tracking-wide text-gray-500 mb-2">Lien de partage</label>
+                    <div class="flex gap-2">
+                        <input id="dl-share-url" type="text" readonly class="flex-1 min-w-0 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm text-gray-700">
+                        <button id="dl-copy" type="button" class="px-4 py-2 rounded-lg border-2 border-amber-500 font-bold text-amber-800 hover:bg-amber-50">Copier</button>
+                        <button id="dl-native" type="button" class="hidden px-4 py-2 rounded-lg border-2 border-amber-500 font-bold text-amber-800 hover:bg-amber-50">Partager</button>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -1518,7 +1534,7 @@
                         <li><a href="#mediatheque" class="text-amber-300 hover:text-white transition">Rapport Annuel 2022</a></li>
                         <li><a href="#mediatheque" class="text-amber-300 hover:text-white transition">Rapports ITIE</a></li>
                         <li><a href="#" class="text-amber-300 hover:text-white transition">Guides des procédures</a></li>
-                        <li><a href="#" class="text-amber-300 hover:text-white transition">Publications</a></li>
+                        <li><a href="#telechargements" class="text-amber-300 hover:text-white transition">Publications</a></li>
                         <li><a href="#statistiques" class="text-amber-300 hover:text-white transition">Statistiques minières</a></li>
                     </ul>
                 </div>
@@ -1762,7 +1778,7 @@
                         e.preventDefault();
                         // Simuler un téléchargement
                         const fileName = this.closest('.bg-white, .bg-gray-50').querySelector('h3, h4').textContent;
-                        alert(`Téléchargement simulé: ${fileName}\n\nEn production, ce bouton téléchargera le document réel.`);
+                        if (window.DocCenter) { window.DocCenter.openByTitle(fileName); } else { document.getElementById('telechargements').scrollIntoView({behavior:'smooth'}); }
                     }
                 });
             }
@@ -1979,6 +1995,6 @@
         feather.replace();
     });
     </script>
-<script src="photos.js?v=20261228"></script><script src="articles.js?v=20261228"></script><script src="ticker.js?v=20261228"></script><script src="site.js?v=20261228"></script><script src="documents.js?v=20261228"></script>
+<script src="photos.js?v=20261229"></script><script src="articles.js?v=20261229"></script><script src="ticker.js?v=20261229"></script><script src="site.js?v=20261229"></script><script src="documents.js?v=20261229"></script>
 </body>
 </html>
