@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DGCRGM - Ministère des Industries Minières et de la Géologie</title>
+<script src="https://cdn.tailwindcss.com"></script><script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+<link rel="stylesheet" href="site.css?v=20261229"><style>body{font-family:'Montserrat',system-ui,sans-serif;background:#faf8f2;color:#2c2416}</style></head>
+<body>
+<header class="fixed top-0 inset-x-0 z-40 bg-white shadow-md"><div class="mn-wrap flex items-center justify-between gap-3 py-3">
+<a href="index.html#directions" class="flex items-center min-w-0 gap-3 font-semibold"><img src="images/Coat_of_arms_of_the_Republic_of_the_Congo.svg" alt="Armoiries" class="h-10 shrink-0"><span class="truncate" data-i18n="back">Retour au site</span></a>
+<div class="flex gap-1 shrink-0 text-sm"><button data-lang="fr" class="px-2 py-1 rounded">FR</button><button data-lang="en" class="px-2 py-1 rounded">EN</button><button data-lang="zh" class="px-2 py-1 rounded">中文</button></div></div>
+</header><main class="pt-16">
+<section class="bio-hero"><div class="mn-wrap bio-hero-grid"><div class="bio-photo dgp dg-hero-ph" data-photo="images/directeurs/dgcrgm.jpg" data-alt="Photo de Pr. Hilaire ELENGA" data-pos="center 20%"><span aria-hidden="true">HE</span></div>
+<div><p class="bio-eyebrow" data-i18n="dg_eye">Direction générale</p><h1>Direction générale du Centre des Recherches Géologiques et Minières (DGCRGM)</h1><p class="bio-role">Conduit les recherches géologiques et minières et valorise les données géoscientifiques.</p><p class="bio-chip"><span data-i18n="dg_dir">Directeur général</span> : Pr. <span translate="no" class="notranslate">Hilaire ELENGA</span></p></div></div></section>
+<section class="mn-sec"><div class="mn-wrap"><h2 class="text-3xl font-bold mb-6" data-i18n="dg_word">Mot de bienvenue</h2>
+<!-- TEXTE PROVISOIRE : à remplacer par le message du Directeur général -->
+<blockquote class="dgp-word"><p>Bienvenue sur la page de la Direction générale du Centre des Recherches Géologiques et Minières. Le Centre contribue à une meilleure connaissance du sous-sol congolais, socle de toute politique minière.</p><p>Il mène des travaux de recherche, appuie les études et les expertises, et rassemble l’information géologique du pays. Vous trouverez ici ses domaines d’intervention.</p><footer>Direction générale du Centre des Recherches Géologiques et Minières</footer></blockquote></div></section>
+<section class="mn-sec bg-white" style="padding:3rem 0"><div class="mn-wrap"><h2 class="text-3xl font-bold mb-6" data-i18n="dg_missions">Missions</h2><div class="dgp-grid"><div class="dgp-m"><span><i data-feather="compass"></i></span><h3>Recherche géologique</h3><p>Études et travaux de recherche pour mieux connaître le potentiel géologique et minier du pays.</p></div><div class="dgp-m"><span><i data-feather="map"></i></span><h3>Cartographie</h3><p>Production et mise à jour des cartes et des documents géologiques.</p></div><div class="dgp-m"><span><i data-feather="activity"></i></span><h3>Analyses et expertises</h3><p>Appui technique et expertise sur les roches, minéraux et minerais.</p></div><div class="dgp-m"><span><i data-feather="database"></i></span><h3>Données géoscientifiques</h3><p>Centralisation et conservation de l’information géologique et minière.</p></div></div></div></section>
+<section id="services" class="py-16 bg-white"><div class="container mx-auto px-6"><h2 class="text-3xl font-bold text-center gold-text mb-4">Services du Centre</h2><p class="text-center text-gray-600 mb-16 max-w-2xl mx-auto">Recherche, expertise et données géologiques</p><div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8"><div class="bg-gray-50 rounded-xl overflow-hidden shadow-md hover:shadow-lg transition"><div class="h-48 bg-amber-800 flex items-center justify-center"><i data-feather="compass" class="text-white w-16 h-16"></i></div><div class="p-6"><h3 class="text-xl font-bold mb-3 gold-text">Recherche et cartographie</h3><p class="text-gray-600 mb-4">Travaux de recherche géologique et élaboration de documents cartographiques.</p><button onclick="openModal('donnees-geo')" class="gold-text font-medium hover:text-amber-700 flex items-center">Faire une demande <i data-feather="arrow-right" class="ml-2 w-4 h-4"></i></button></div></div><div class="bg-gray-50 rounded-xl overflow-hidden shadow-md hover:shadow-lg transition"><div class="h-48 bg-amber-700 flex items-center justify-center"><i data-feather="activity" class="text-white w-16 h-16"></i></div><div class="p-6"><h3 class="text-xl font-bold mb-3 gold-text">Analyses et expertises</h3><p class="text-gray-600 mb-4">Expertise d’échantillons de roches, de minéraux et de minerais.</p><button onclick="openModal('expertise')" class="gold-text font-medium hover:text-amber-700 flex items-center">Faire une demande <i data-feather="arrow-right" class="ml-2 w-4 h-4"></i></button></div></div><div class="bg-gray-50 rounded-xl overflow-hidden shadow-md hover:shadow-lg transition"><div class="h-48 bg-amber-600 flex items-center justify-center"><i data-feather="database" class="text-white w-16 h-16"></i></div><div class="p-6"><h3 class="text-xl font-bold mb-3 gold-text">Banque de données</h3><p class="text-gray-600 mb-4">Accès à l’information géologique et minière centralisée par le Centre.</p><button onclick="openModal('donnees-geo')" class="gold-text font-medium hover:text-amber-700 flex items-center">Demander l’accès <i data-feather="arrow-right" class="ml-2 w-4 h-4"></i></button></div></div><div class="bg-gray-50 rounded-xl overflow-hidden shadow-md hover:shadow-lg transition"><div class="h-48 bg-amber-500 flex items-center justify-center"><i data-feather="book-open" class="text-white w-16 h-16"></i></div><div class="p-6"><h3 class="text-xl font-bold mb-3 gold-text">Appui aux études</h3><p class="text-gray-600 mb-4">Concours technique aux études menées par les opérateurs et les institutions.</p><button onclick="openModal('expertise')" class="gold-text font-medium hover:text-amber-700 flex items-center">Nous contacter <i data-feather="arrow-right" class="ml-2 w-4 h-4"></i></button></div></div></div></div></section>
+
+</main><footer class="darker-bg text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <img src="images/Coat_of_arms_of_the_Republic_of_the_Congo.svg" alt="Logo Ministère" class="h-12 mb-4">
+                    <p class="text-amber-300">Promouvoir une exploitation minière responsable et durable au service du développement économique du Congo-Brazzaville.</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Liens rapides</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-amber-300 hover:text-white transition">Accueil</a></li>
+                        <li><a href="historique.html" class="text-amber-300 hover:text-white transition" data-i18n="history">Historique</a></li>
+                        <li><a href="biographie-urbain-fiacre-opo.html" class="text-amber-300 hover:text-white transition" data-i18n="minister">Le ministre</a></li>
+                        <li><a href="le-ministere.html" class="text-amber-300 hover:text-white transition" data-i18n="ministry">Le ministère</a></li>
+                        <li><a href="dgm.html#services" class="text-amber-300 hover:text-white transition">Services</a></li>
+                        <li><a href="index.html#kimberley" class="text-amber-300 hover:text-white transition">Processus Kimberley</a></li>
+                        <li><a href="index.html#digitalisation" class="text-amber-300 hover:text-white transition">Digitalisation</a></li>
+                        <li><a href="index.html#projets" class="text-amber-300 hover:text-white transition">Projets en cours</a></li>
+                        <li><a href="index.html#statistiques" class="text-amber-300 hover:text-white transition">Statistiques</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Documents</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-amber-300 hover:text-white transition">Code Minier</a></li>
+                        <li><a href="index.html#mediatheque" class="text-amber-300 hover:text-white transition">Rapport Annuel 2022</a></li>
+                        <li><a href="index.html#mediatheque" class="text-amber-300 hover:text-white transition">Rapports ITIE</a></li>
+                        <li><a href="#" class="text-amber-300 hover:text-white transition">Guides des procédures</a></li>
+                        <li><a href="#" class="text-amber-300 hover:text-white transition">Publications</a></li>
+                        <li><a href="index.html#statistiques" class="text-amber-300 hover:text-white transition">Statistiques minières</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Newsletter</h4>
+                    <p class="text-amber-300 mb-4">Abonnez-vous pour recevoir nos dernières actualités et informations.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Votre email" class="px-4 py-2 rounded-l-lg text-gray-900 focus:outline-none w-full">
+                        <button class="gold-gradient text-gray-900 font-bold px-4 py-2 rounded-r-lg transition hover:opacity-90">
+                            <i data-feather="send" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-amber-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-amber-400">© <span class="cur-year">2026</span> Ministère des Industries Minières et de la Géologie - Tous droits réservés</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="text-amber-400 hover:text-white transition">Mentions légales</a>
+                    <a href="#" class="text-amber-400 hover:text-white transition">Politique de confidentialité</a>
+                    <a href="#" class="text-amber-400 hover:text-white transition">Plan du site</a>
+                </div>
+            </div>
+        </div>
+    </footer><script src="site.js?v=20261229"></script><script src="photos.js?v=20261229"></script><script src="dgforms.js?v=20261229"></script><script>feather.replace()</script></body></html>
